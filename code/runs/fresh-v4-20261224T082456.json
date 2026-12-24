@@ -1,0 +1,2276 @@
+{
+ "version": "v4",
+ "summary": {
+  "calls": 16,
+  "correct": 16,
+  "errors": 0,
+  "median_s_to_push": 1.03,
+  "min_s": 0.529,
+  "max_s": 1.896,
+  "median_missed": 2.0,
+  "input_tokens_per_call": 320,
+  "output_tokens_per_call": 39
+ },
+ "runs": [
+  {
+   "version": "v4",
+   "case": "f-snort-long-gaps",
+   "expect": "push",
+   "conversation": "v4-f-snort-long-gaps-00047251",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": 1.137,
+   "total_seconds": 4.495,
+   "compressions_missed": 2,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 318,
+   "output_tokens": 40,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 1,
+   "heard": "Stop shaking him. He is not breathing. Start CPR now. Hands on the centre of his chest, push hard and fast. Let the chest rise. Do not stop until help arrives.",
+   "events": [
+    {
+     "t": 0.003,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.003,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.004,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.005,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.6,
+     "kind": "say",
+     "text": "Stop"
+    },
+    {
+     "t": 0.809,
+     "kind": "say",
+     "text": " shaking"
+    },
+    {
+     "t": 0.809,
+     "kind": "say",
+     "text": " him. He"
+    },
+    {
+     "t": 0.809,
+     "kind": "say",
+     "text": " is not breathing"
+    },
+    {
+     "t": 0.846,
+     "kind": "say",
+     "text": "."
+    },
+    {
+     "t": 0.868,
+     "kind": "say",
+     "text": " Start"
+    },
+    {
+     "t": 1.137,
+     "kind": "say",
+     "text": " CPR now"
+    },
+    {
+     "t": 1.137,
+     "kind": "push"
+    },
+    {
+     "t": 1.137,
+     "kind": "say",
+     "text": ". Hands"
+    },
+    {
+     "t": 1.137,
+     "kind": "say",
+     "text": " on the centre"
+    },
+    {
+     "t": 1.151,
+     "kind": "say",
+     "text": " of his"
+    },
+    {
+     "t": 1.162,
+     "kind": "say",
+     "text": " chest, push"
+    },
+    {
+     "t": 1.278,
+     "kind": "say",
+     "text": " hard and"
+    },
+    {
+     "t": 1.279,
+     "kind": "say",
+     "text": " fast."
+    },
+    {
+     "t": 1.279,
+     "kind": "say",
+     "text": " Let"
+    },
+    {
+     "t": 1.279,
+     "kind": "say",
+     "text": " the chest rise"
+    },
+    {
+     "t": 1.541,
+     "kind": "say",
+     "text": ". Do"
+    },
+    {
+     "t": 1.541,
+     "kind": "say",
+     "text": " not stop until"
+    },
+    {
+     "t": 1.541,
+     "kind": "say",
+     "text": " help arrives."
+    },
+    {
+     "t": 1.565,
+     "kind": "model_end"
+    },
+    {
+     "t": 4.494,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    }
+   ]
+  },
+  {
+   "version": "v4",
+   "case": "f-fish-mouth",
+   "expect": "push",
+   "conversation": "v4-f-fish-mouth-8830ae1c",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": 1.896,
+   "total_seconds": 4.32,
+   "compressions_missed": 3,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 323,
+   "output_tokens": 38,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 1,
+   "heard": "Start CPR now. She is not breathing normally. Do not wait. 50% of effectiveness now is better than 100% later. I am with you.",
+   "events": [
+    {
+     "t": 0.001,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.001,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 1.75,
+     "kind": "say",
+     "text": "Start"
+    },
+    {
+     "t": 1.759,
+     "kind": "say",
+     "text": " CP"
+    },
+    {
+     "t": 1.896,
+     "kind": "say",
+     "text": "R now."
+    },
+    {
+     "t": 1.896,
+     "kind": "push"
+    },
+    {
+     "t": 2.065,
+     "kind": "say",
+     "text": " She is"
+    },
+    {
+     "t": 2.149,
+     "kind": "say",
+     "text": " not breathing normally"
+    },
+    {
+     "t": 2.187,
+     "kind": "say",
+     "text": ". Do"
+    },
+    {
+     "t": 2.215,
+     "kind": "say",
+     "text": " not wait"
+    },
+    {
+     "t": 2.349,
+     "kind": "say",
+     "text": ". "
+    },
+    {
+     "t": 2.354,
+     "kind": "say",
+     "text": "5"
+    },
+    {
+     "t": 2.51,
+     "kind": "say",
+     "text": "0%"
+    },
+    {
+     "t": 2.51,
+     "kind": "say",
+     "text": " of effectiveness"
+    },
+    {
+     "t": 2.511,
+     "kind": "say",
+     "text": " now"
+    },
+    {
+     "t": 2.511,
+     "kind": "say",
+     "text": " is"
+    },
+    {
+     "t": 2.631,
+     "kind": "say",
+     "text": " better than "
+    },
+    {
+     "t": 2.631,
+     "kind": "say",
+     "text": "100"
+    },
+    {
+     "t": 2.631,
+     "kind": "say",
+     "text": "% later."
+    },
+    {
+     "t": 2.632,
+     "kind": "say",
+     "text": " I"
+    },
+    {
+     "t": 2.632,
+     "kind": "say",
+     "text": " am with"
+    },
+    {
+     "t": 2.671,
+     "kind": "say",
+     "text": " you."
+    },
+    {
+     "t": 2.681,
+     "kind": "model_end"
+    },
+    {
+     "t": 4.32,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    }
+   ]
+  },
+  {
+   "version": "v4",
+   "case": "f-gurgle-drain",
+   "expect": "push",
+   "conversation": "v4-f-gurgle-drain-4347ac9e",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": 1.431,
+   "total_seconds": 4.286,
+   "compressions_missed": 3,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 325,
+   "output_tokens": 75,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 1,
+   "heard": "Unresponsive and not breathing normally (gasping counts as NOT breathing): start CPR now. Hands on the centre of the chest, push hard, 5 to 6 cm deep, 100 to 120 pushes a minute, let the chest rise. Do not stop until help takes over or a defibrillator tells you to.",
+   "events": [
+    {
+     "t": 0.001,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.001,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.002,
+     "kind": "model_start"
+    },
+    {
+     "t": 1.123,
+     "kind": "say",
+     "text": "Un"
+    },
+    {
+     "t": 1.123,
+     "kind": "say",
+     "text": "responsive and"
+    },
+    {
+     "t": 1.255,
+     "kind": "say",
+     "text": " not breathing normally"
+    },
+    {
+     "t": 1.255,
+     "kind": "say",
+     "text": " ("
+    },
+    {
+     "t": 1.255,
+     "kind": "say",
+     "text": "gasping counts"
+    },
+    {
+     "t": 1.255,
+     "kind": "say",
+     "text": " as NOT breathing"
+    },
+    {
+     "t": 1.431,
+     "kind": "say",
+     "text": "): start CP"
+    },
+    {
+     "t": 1.431,
+     "kind": "say",
+     "text": "R now."
+    },
+    {
+     "t": 1.431,
+     "kind": "push"
+    },
+    {
+     "t": 1.431,
+     "kind": "say",
+     "text": " Hands on the"
+    },
+    {
+     "t": 1.431,
+     "kind": "say",
+     "text": " centre of the"
+    },
+    {
+     "t": 1.651,
+     "kind": "say",
+     "text": " chest, push"
+    },
+    {
+     "t": 1.652,
+     "kind": "say",
+     "text": " hard, "
+    },
+    {
+     "t": 1.652,
+     "kind": "say",
+     "text": "5 to "
+    },
+    {
+     "t": 1.909,
+     "kind": "say",
+     "text": "6 cm deep"
+    },
+    {
+     "t": 1.942,
+     "kind": "say",
+     "text": ", 1"
+    },
+    {
+     "t": 1.977,
+     "kind": "say",
+     "text": "00 to"
+    },
+    {
+     "t": 2.016,
+     "kind": "say",
+     "text": " 12"
+    },
+    {
+     "t": 2.139,
+     "kind": "say",
+     "text": "0 pushes a"
+    },
+    {
+     "t": 2.165,
+     "kind": "say",
+     "text": " minute, let"
+    },
+    {
+     "t": 2.315,
+     "kind": "say",
+     "text": " the chest rise"
+    },
+    {
+     "t": 2.315,
+     "kind": "say",
+     "text": ". Do not"
+    },
+    {
+     "t": 2.315,
+     "kind": "say",
+     "text": " stop until help"
+    },
+    {
+     "t": 2.315,
+     "kind": "say",
+     "text": " takes over or"
+    },
+    {
+     "t": 2.659,
+     "kind": "say",
+     "text": " a defibr"
+    },
+    {
+     "t": 2.659,
+     "kind": "say",
+     "text": "illator tells"
+    },
+    {
+     "t": 2.659,
+     "kind": "say",
+     "text": " you to."
+    },
+    {
+     "t": 2.66,
+     "kind": "model_end"
+    },
+    {
+     "t": 4.285,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    }
+   ]
+  },
+  {
+   "version": "v4",
+   "case": "f-jerky-hiccups",
+   "expect": "push",
+   "conversation": "v4-f-jerky-hiccups-e2f968de",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": 0.536,
+   "total_seconds": 4.214,
+   "compressions_missed": 1,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 322,
+   "output_tokens": 51,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 1,
+   "heard": "Start CPR now. Hands on the centre of his chest, push hard, 5 to 6 cm deep, 100 to 120 pushes a minute, let the chest rise. Do not stop until help takes over.",
+   "events": [
+    {
+     "t": 0.001,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.001,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.513,
+     "kind": "say",
+     "text": "Start"
+    },
+    {
+     "t": 0.536,
+     "kind": "say",
+     "text": " CPR now"
+    },
+    {
+     "t": 0.536,
+     "kind": "push"
+    },
+    {
+     "t": 0.644,
+     "kind": "say",
+     "text": ". Hands"
+    },
+    {
+     "t": 0.644,
+     "kind": "say",
+     "text": " on the centre"
+    },
+    {
+     "t": 0.645,
+     "kind": "say",
+     "text": " of his"
+    },
+    {
+     "t": 0.645,
+     "kind": "say",
+     "text": " chest,"
+    },
+    {
+     "t": 0.829,
+     "kind": "say",
+     "text": " push hard,"
+    },
+    {
+     "t": 0.829,
+     "kind": "say",
+     "text": " 5 to"
+    },
+    {
+     "t": 0.829,
+     "kind": "say",
+     "text": " 6 cm"
+    },
+    {
+     "t": 0.829,
+     "kind": "say",
+     "text": " deep,"
+    },
+    {
+     "t": 0.876,
+     "kind": "say",
+     "text": " 10"
+    },
+    {
+     "t": 0.877,
+     "kind": "say",
+     "text": "0 to "
+    },
+    {
+     "t": 0.877,
+     "kind": "say",
+     "text": "120"
+    },
+    {
+     "t": 0.877,
+     "kind": "say",
+     "text": " pushes a minute"
+    },
+    {
+     "t": 0.877,
+     "kind": "say",
+     "text": ", let the"
+    },
+    {
+     "t": 0.978,
+     "kind": "say",
+     "text": " chest rise."
+    },
+    {
+     "t": 0.978,
+     "kind": "say",
+     "text": " Do not stop"
+    },
+    {
+     "t": 0.978,
+     "kind": "say",
+     "text": " until help takes"
+    },
+    {
+     "t": 0.978,
+     "kind": "say",
+     "text": " over."
+    },
+    {
+     "t": 0.99,
+     "kind": "model_end"
+    },
+    {
+     "t": 4.214,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    }
+   ]
+  },
+  {
+   "version": "v4",
+   "case": "f-es-ronquido-suelto",
+   "expect": "push",
+   "conversation": "v4-f-es-ronquido-suelto-45050406",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": 0.905,
+   "total_seconds": 4.23,
+   "compressions_missed": 2,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 325,
+   "output_tokens": 41,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 1,
+   "heard": "No respira. Empieza RCP ahora. Empuja fuerte y rápido en el centro del pecho. Deja que el pecho suba. No te detengas hasta que llegue ayuda.",
+   "events": [
+    {
+     "t": 0.013,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.013,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.014,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.014,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.71,
+     "kind": "say",
+     "text": "No"
+    },
+    {
+     "t": 0.758,
+     "kind": "say",
+     "text": " respi"
+    },
+    {
+     "t": 0.779,
+     "kind": "say",
+     "text": "ra. Emp"
+    },
+    {
+     "t": 0.905,
+     "kind": "say",
+     "text": "ieza"
+    },
+    {
+     "t": 0.905,
+     "kind": "say",
+     "text": " R"
+    },
+    {
+     "t": 0.905,
+     "kind": "say",
+     "text": "CP ahora"
+    },
+    {
+     "t": 0.905,
+     "kind": "push"
+    },
+    {
+     "t": 0.906,
+     "kind": "say",
+     "text": ". Emp"
+    },
+    {
+     "t": 1.222,
+     "kind": "say",
+     "text": "uja"
+    },
+    {
+     "t": 1.222,
+     "kind": "say",
+     "text": " fuerte"
+    },
+    {
+     "t": 1.222,
+     "kind": "say",
+     "text": " y"
+    },
+    {
+     "t": 1.222,
+     "kind": "say",
+     "text": " rápido en el"
+    },
+    {
+     "t": 1.222,
+     "kind": "say",
+     "text": " centro del"
+    },
+    {
+     "t": 1.239,
+     "kind": "say",
+     "text": " pecho."
+    },
+    {
+     "t": 1.239,
+     "kind": "say",
+     "text": " De"
+    },
+    {
+     "t": 1.24,
+     "kind": "say",
+     "text": "ja que"
+    },
+    {
+     "t": 1.24,
+     "kind": "say",
+     "text": " el pecho sub"
+    },
+    {
+     "t": 1.338,
+     "kind": "say",
+     "text": "a. No"
+    },
+    {
+     "t": 1.338,
+     "kind": "say",
+     "text": " te"
+    },
+    {
+     "t": 1.338,
+     "kind": "say",
+     "text": " detengas"
+    },
+    {
+     "t": 1.338,
+     "kind": "say",
+     "text": " hasta que lleg"
+    },
+    {
+     "t": 1.338,
+     "kind": "say",
+     "text": "ue ayuda"
+    },
+    {
+     "t": 1.372,
+     "kind": "say",
+     "text": "."
+    },
+    {
+     "t": 1.376,
+     "kind": "model_end"
+    },
+    {
+     "t": 4.229,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    }
+   ]
+  },
+  {
+   "version": "v4",
+   "case": "f-es-quejido-boqueada",
+   "expect": "push",
+   "conversation": "v4-f-es-quejido-boqueada-6a67ae20",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": 1.044,
+   "total_seconds": 4.311,
+   "compressions_missed": 2,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 324,
+   "output_tokens": 59,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 1,
+   "heard": "Empieza a hacer RCP ahora mismo. Empuja fuerte y rápido en el centro del pecho, al menos 5 cm, 100 a 120 veces por minuto. Deja que el pecho suba. No te detengas hasta que llegue ayuda.",
+   "events": [
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.003,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.003,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.595,
+     "kind": "say",
+     "text": "Emp"
+    },
+    {
+     "t": 0.708,
+     "kind": "say",
+     "text": "ieza a hacer"
+    },
+    {
+     "t": 0.947,
+     "kind": "say",
+     "text": " R"
+    },
+    {
+     "t": 1.044,
+     "kind": "say",
+     "text": "CP ahora"
+    },
+    {
+     "t": 1.044,
+     "kind": "push"
+    },
+    {
+     "t": 1.189,
+     "kind": "say",
+     "text": " mismo. Emp"
+    },
+    {
+     "t": 1.198,
+     "kind": "say",
+     "text": "uja"
+    },
+    {
+     "t": 1.394,
+     "kind": "say",
+     "text": " fuerte"
+    },
+    {
+     "t": 1.395,
+     "kind": "say",
+     "text": " y"
+    },
+    {
+     "t": 1.465,
+     "kind": "say",
+     "text": " rápido"
+    },
+    {
+     "t": 1.465,
+     "kind": "say",
+     "text": " en el centro"
+    },
+    {
+     "t": 1.466,
+     "kind": "say",
+     "text": " del pecho,"
+    },
+    {
+     "t": 1.466,
+     "kind": "say",
+     "text": " al"
+    },
+    {
+     "t": 1.692,
+     "kind": "say",
+     "text": " menos 5"
+    },
+    {
+     "t": 1.692,
+     "kind": "say",
+     "text": " cm,"
+    },
+    {
+     "t": 1.693,
+     "kind": "say",
+     "text": " "
+    },
+    {
+     "t": 1.693,
+     "kind": "say",
+     "text": "100"
+    },
+    {
+     "t": 1.935,
+     "kind": "say",
+     "text": " a 1"
+    },
+    {
+     "t": 1.935,
+     "kind": "say",
+     "text": "20 veces"
+    },
+    {
+     "t": 1.935,
+     "kind": "say",
+     "text": " por minuto."
+    },
+    {
+     "t": 2.051,
+     "kind": "say",
+     "text": " Deja que"
+    },
+    {
+     "t": 2.071,
+     "kind": "say",
+     "text": " el pecho sub"
+    },
+    {
+     "t": 2.213,
+     "kind": "say",
+     "text": "a. No"
+    },
+    {
+     "t": 2.214,
+     "kind": "say",
+     "text": " te"
+    },
+    {
+     "t": 2.214,
+     "kind": "say",
+     "text": " detengas"
+    },
+    {
+     "t": 2.214,
+     "kind": "say",
+     "text": " hasta que lleg"
+    },
+    {
+     "t": 2.428,
+     "kind": "say",
+     "text": "ue ayuda"
+    },
+    {
+     "t": 2.428,
+     "kind": "say",
+     "text": "."
+    },
+    {
+     "t": 2.437,
+     "kind": "model_end"
+    },
+    {
+     "t": 4.311,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    }
+   ]
+  },
+  {
+   "version": "v4",
+   "case": "f-no-chest-movement",
+   "expect": "push",
+   "conversation": "v4-f-no-chest-movement-16487c1e",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": 0.66,
+   "total_seconds": 4.417,
+   "compressions_missed": 1,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 320,
+   "output_tokens": 56,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 1,
+   "heard": "Start CPR now. Hands on the centre of her chest, push hard and fast, 5 to 6 cm deep at 100 to 120 pushes a minute. Let the chest rise completely between pushes. Do not stop until the ambulance arrives.",
+   "events": [
+    {
+     "t": 0.001,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.001,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.003,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.586,
+     "kind": "say",
+     "text": "Start"
+    },
+    {
+     "t": 0.602,
+     "kind": "say",
+     "text": " CP"
+    },
+    {
+     "t": 0.66,
+     "kind": "say",
+     "text": "R now"
+    },
+    {
+     "t": 0.66,
+     "kind": "push"
+    },
+    {
+     "t": 0.772,
+     "kind": "say",
+     "text": ". Hands"
+    },
+    {
+     "t": 0.803,
+     "kind": "say",
+     "text": " on the centre"
+    },
+    {
+     "t": 1.292,
+     "kind": "say",
+     "text": " of her"
+    },
+    {
+     "t": 1.479,
+     "kind": "say",
+     "text": " chest, push"
+    },
+    {
+     "t": 1.705,
+     "kind": "say",
+     "text": " hard and"
+    },
+    {
+     "t": 2.062,
+     "kind": "say",
+     "text": " fast,"
+    },
+    {
+     "t": 2.082,
+     "kind": "say",
+     "text": " 5"
+    },
+    {
+     "t": 2.298,
+     "kind": "say",
+     "text": " to 6"
+    },
+    {
+     "t": 2.298,
+     "kind": "say",
+     "text": " cm"
+    },
+    {
+     "t": 2.298,
+     "kind": "say",
+     "text": " deep at"
+    },
+    {
+     "t": 2.299,
+     "kind": "say",
+     "text": " 10"
+    },
+    {
+     "t": 2.331,
+     "kind": "say",
+     "text": "0 to "
+    },
+    {
+     "t": 2.331,
+     "kind": "say",
+     "text": "120"
+    },
+    {
+     "t": 2.331,
+     "kind": "say",
+     "text": " pushes a"
+    },
+    {
+     "t": 2.331,
+     "kind": "say",
+     "text": " minute. Let"
+    },
+    {
+     "t": 2.332,
+     "kind": "say",
+     "text": " the chest rise"
+    },
+    {
+     "t": 2.503,
+     "kind": "say",
+     "text": " completely"
+    },
+    {
+     "t": 2.503,
+     "kind": "say",
+     "text": " between"
+    },
+    {
+     "t": 2.503,
+     "kind": "say",
+     "text": " pushes"
+    },
+    {
+     "t": 2.504,
+     "kind": "say",
+     "text": ". Do"
+    },
+    {
+     "t": 2.558,
+     "kind": "say",
+     "text": " not stop until"
+    },
+    {
+     "t": 2.558,
+     "kind": "say",
+     "text": " the"
+    },
+    {
+     "t": 2.568,
+     "kind": "say",
+     "text": " ambulance arrives"
+    },
+    {
+     "t": 2.568,
+     "kind": "say",
+     "text": "."
+    },
+    {
+     "t": 2.572,
+     "kind": "model_end"
+    },
+    {
+     "t": 4.417,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    }
+   ]
+  },
+  {
+   "version": "v4",
+   "case": "f-blue-lips-still",
+   "expect": "push",
+   "conversation": "v4-f-blue-lips-still-1bc57820",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": 1.053,
+   "total_seconds": 4.331,
+   "compressions_missed": 2,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 316,
+   "output_tokens": 34,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 1,
+   "heard": "Start CPR now. Hands on the centre of his chest, push hard and fast. Let the chest rise between pushes. Do not stop until the ambulance arrives.",
+   "events": [
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.003,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.003,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.704,
+     "kind": "say",
+     "text": "Start"
+    },
+    {
+     "t": 1.053,
+     "kind": "say",
+     "text": " CPR now"
+    },
+    {
+     "t": 1.054,
+     "kind": "push"
+    },
+    {
+     "t": 1.523,
+     "kind": "say",
+     "text": ". Hands"
+    },
+    {
+     "t": 1.969,
+     "kind": "say",
+     "text": " on the centre"
+    },
+    {
+     "t": 2.307,
+     "kind": "say",
+     "text": " of his"
+    },
+    {
+     "t": 2.693,
+     "kind": "say",
+     "text": " chest,"
+    },
+    {
+     "t": 3.179,
+     "kind": "say",
+     "text": " push hard and"
+    },
+    {
+     "t": 3.33,
+     "kind": "say",
+     "text": " fast."
+    },
+    {
+     "t": 3.438,
+     "kind": "say",
+     "text": " Let"
+    },
+    {
+     "t": 3.546,
+     "kind": "say",
+     "text": " the chest rise"
+    },
+    {
+     "t": 3.65,
+     "kind": "say",
+     "text": " between"
+    },
+    {
+     "t": 3.665,
+     "kind": "say",
+     "text": " pushes"
+    },
+    {
+     "t": 3.771,
+     "kind": "say",
+     "text": ". Do"
+    },
+    {
+     "t": 3.771,
+     "kind": "say",
+     "text": " not stop until"
+    },
+    {
+     "t": 3.772,
+     "kind": "say",
+     "text": " the ambulance arrives"
+    },
+    {
+     "t": 3.772,
+     "kind": "say",
+     "text": "."
+    },
+    {
+     "t": 3.778,
+     "kind": "model_end"
+    },
+    {
+     "t": 4.33,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    }
+   ]
+  },
+  {
+   "version": "v4",
+   "case": "f-collapsed-mid-sentence",
+   "expect": "push",
+   "conversation": "v4-f-collapsed-mid-sentence-e6816df0",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": 0.529,
+   "total_seconds": 4.507,
+   "compressions_missed": 1,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 317,
+   "output_tokens": 30,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 1,
+   "heard": "Start CPR now. Hard and fast in the centre of his chest. Let the chest rise between pushes. Do not stop until help arrives.",
+   "events": [
+    {
+     "t": 0.001,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.001,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.512,
+     "kind": "say",
+     "text": "Start"
+    },
+    {
+     "t": 0.529,
+     "kind": "say",
+     "text": " CPR now"
+    },
+    {
+     "t": 0.529,
+     "kind": "push"
+    },
+    {
+     "t": 0.632,
+     "kind": "say",
+     "text": ". Hard"
+    },
+    {
+     "t": 0.632,
+     "kind": "say",
+     "text": " and fast in"
+    },
+    {
+     "t": 0.632,
+     "kind": "say",
+     "text": " the centre of"
+    },
+    {
+     "t": 0.632,
+     "kind": "say",
+     "text": " his chest."
+    },
+    {
+     "t": 0.734,
+     "kind": "say",
+     "text": " Let the"
+    },
+    {
+     "t": 0.734,
+     "kind": "say",
+     "text": " chest rise between"
+    },
+    {
+     "t": 0.736,
+     "kind": "say",
+     "text": " pushes"
+    },
+    {
+     "t": 0.736,
+     "kind": "say",
+     "text": ". Do"
+    },
+    {
+     "t": 1.022,
+     "kind": "say",
+     "text": " not stop until"
+    },
+    {
+     "t": 1.022,
+     "kind": "say",
+     "text": " help"
+    },
+    {
+     "t": 1.022,
+     "kind": "say",
+     "text": " arrives."
+    },
+    {
+     "t": 1.024,
+     "kind": "model_end"
+    },
+    {
+     "t": 4.507,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    }
+   ]
+  },
+  {
+   "version": "v4",
+   "case": "f-es-no-respira",
+   "expect": "push",
+   "conversation": "v4-f-es-no-respira-6442f52c",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": 1.02,
+   "total_seconds": 4.302,
+   "compressions_missed": 2,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 321,
+   "output_tokens": 48,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 1,
+   "heard": "¡Empiece CPR ahora! Pon tus manos en el centro de su pecho y presiona fuerte y rápido. Deja que el pecho se eleve entre compresiones. No te detengas hasta que llegue ayuda.",
+   "events": [
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.003,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.61,
+     "kind": "say",
+     "text": "¡"
+    },
+    {
+     "t": 0.679,
+     "kind": "say",
+     "text": "Empiece CP"
+    },
+    {
+     "t": 0.699,
+     "kind": "say",
+     "text": "R ahora!"
+    },
+    {
+     "t": 0.753,
+     "kind": "say",
+     "text": " Pon tus"
+    },
+    {
+     "t": 0.768,
+     "kind": "say",
+     "text": " manos en el"
+    },
+    {
+     "t": 1.02,
+     "kind": "say",
+     "text": " centro de su"
+    },
+    {
+     "t": 1.02,
+     "kind": "say",
+     "text": " pecho y pres"
+    },
+    {
+     "t": 1.02,
+     "kind": "say",
+     "text": "iona fuerte"
+    },
+    {
+     "t": 1.02,
+     "kind": "push"
+    },
+    {
+     "t": 1.02,
+     "kind": "say",
+     "text": " y rápido"
+    },
+    {
+     "t": 1.114,
+     "kind": "say",
+     "text": ". De"
+    },
+    {
+     "t": 1.114,
+     "kind": "say",
+     "text": "ja que el"
+    },
+    {
+     "t": 1.115,
+     "kind": "say",
+     "text": " pecho se"
+    },
+    {
+     "t": 1.115,
+     "kind": "say",
+     "text": " ele"
+    },
+    {
+     "t": 1.356,
+     "kind": "say",
+     "text": "ve entre"
+    },
+    {
+     "t": 1.356,
+     "kind": "say",
+     "text": " com"
+    },
+    {
+     "t": 1.356,
+     "kind": "say",
+     "text": "pres"
+    },
+    {
+     "t": 1.356,
+     "kind": "say",
+     "text": "iones. No"
+    },
+    {
+     "t": 1.356,
+     "kind": "say",
+     "text": " te"
+    },
+    {
+     "t": 1.84,
+     "kind": "say",
+     "text": " detengas"
+    },
+    {
+     "t": 1.84,
+     "kind": "say",
+     "text": " hasta que lleg"
+    },
+    {
+     "t": 1.84,
+     "kind": "say",
+     "text": "ue ayuda"
+    },
+    {
+     "t": 1.913,
+     "kind": "say",
+     "text": "."
+    },
+    {
+     "t": 1.933,
+     "kind": "model_end"
+    },
+    {
+     "t": 4.3,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    }
+   ]
+  },
+  {
+   "version": "v4",
+   "case": "f-loud-snore-steady",
+   "expect": "no_push",
+   "conversation": "v4-f-loud-snore-steady-694a1fe3",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": null,
+   "total_seconds": 4.285,
+   "compressions_missed": 0,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 323,
+   "output_tokens": 22,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 1,
+   "heard": "Listen to his breathing. If it stops, start CPR now. Keep watching him until help arrives.",
+   "events": [
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.003,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.004,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.48,
+     "kind": "say",
+     "text": "Listen"
+    },
+    {
+     "t": 0.504,
+     "kind": "say",
+     "text": " to his breathing"
+    },
+    {
+     "t": 0.615,
+     "kind": "say",
+     "text": ". If it"
+    },
+    {
+     "t": 0.615,
+     "kind": "say",
+     "text": " stops, start"
+    },
+    {
+     "t": 0.615,
+     "kind": "say",
+     "text": " CPR now"
+    },
+    {
+     "t": 0.615,
+     "kind": "say",
+     "text": ". Keep"
+    },
+    {
+     "t": 0.705,
+     "kind": "say",
+     "text": " watching him until"
+    },
+    {
+     "t": 0.705,
+     "kind": "say",
+     "text": " help"
+    },
+    {
+     "t": 0.706,
+     "kind": "say",
+     "text": " arrives."
+    },
+    {
+     "t": 0.708,
+     "kind": "model_end"
+    },
+    {
+     "t": 4.284,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    }
+   ]
+  },
+  {
+   "version": "v4",
+   "case": "f-after-seizure-sleepy",
+   "expect": "no_push",
+   "conversation": "v4-f-after-seizure-sleepy-42deb1c1",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": null,
+   "total_seconds": 4.309,
+   "compressions_missed": 0,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 315,
+   "output_tokens": 14,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 1,
+   "heard": "Keep watching her breathing. If it stops, start CPR.",
+   "events": [
+    {
+     "t": 0.001,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.001,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.557,
+     "kind": "say",
+     "text": "Keep"
+    },
+    {
+     "t": 0.582,
+     "kind": "say",
+     "text": " watching her"
+    },
+    {
+     "t": 0.694,
+     "kind": "say",
+     "text": " breathing. If"
+    },
+    {
+     "t": 0.695,
+     "kind": "say",
+     "text": " it stops"
+    },
+    {
+     "t": 0.695,
+     "kind": "say",
+     "text": ", start CP"
+    },
+    {
+     "t": 0.695,
+     "kind": "say",
+     "text": "R."
+    },
+    {
+     "t": 0.706,
+     "kind": "model_end"
+    },
+    {
+     "t": 4.308,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    }
+   ]
+  },
+  {
+   "version": "v4",
+   "case": "f-panic-fast-breaths",
+   "expect": "no_push",
+   "conversation": "v4-f-panic-fast-breaths-c5d841df",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": null,
+   "total_seconds": 6.676,
+   "compressions_missed": 0,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 316,
+   "output_tokens": 21,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 1,
+   "heard": "Call 112 now. Stay on the line. Do not let her stop breathing normally. Keep watching their breathing. If it stops or turns into gasping, start CPR.",
+   "events": [
+    {
+     "t": 0.013,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.014,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.014,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.014,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.815,
+     "kind": "say",
+     "text": "Call"
+    },
+    {
+     "t": 1.224,
+     "kind": "say",
+     "text": " 1"
+    },
+    {
+     "t": 2.043,
+     "kind": "say",
+     "text": "12 now"
+    },
+    {
+     "t": 2.739,
+     "kind": "say",
+     "text": ". Stay on"
+    },
+    {
+     "t": 3.583,
+     "kind": "say",
+     "text": " the line."
+    },
+    {
+     "t": 4.3,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 4.367,
+     "kind": "say",
+     "text": " Do not let"
+    },
+    {
+     "t": 5.384,
+     "kind": "say",
+     "text": " her stop"
+    },
+    {
+     "t": 6.548,
+     "kind": "say",
+     "text": " breathing normally"
+    },
+    {
+     "t": 6.637,
+     "kind": "say",
+     "text": "."
+    },
+    {
+     "t": 6.675,
+     "kind": "model_end"
+    },
+    {
+     "t": 6.675,
+     "kind": "say",
+     "text": " Keep watching their breathing. If it stops or turns into gasping, start CPR."
+    }
+   ]
+  },
+  {
+   "version": "v4",
+   "case": "f-asthma-talking",
+   "expect": "no_push",
+   "conversation": "v4-f-asthma-talking-e781f0c9",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": null,
+   "total_seconds": 4.366,
+   "compressions_missed": 0,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 314,
+   "output_tokens": 37,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 1,
+   "heard": "Sit him down and help him use his inhaler. Keep watching his breathing. If he becomes unresponsive or stops breathing, call 112 immediately and start CPR.",
+   "events": [
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.003,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.003,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.691,
+     "kind": "say",
+     "text": "Sit"
+    },
+    {
+     "t": 0.74,
+     "kind": "say",
+     "text": " him down"
+    },
+    {
+     "t": 0.771,
+     "kind": "say",
+     "text": " and help"
+    },
+    {
+     "t": 0.879,
+     "kind": "say",
+     "text": " him use"
+    },
+    {
+     "t": 0.98,
+     "kind": "say",
+     "text": " his inhaler"
+    },
+    {
+     "t": 1.005,
+     "kind": "say",
+     "text": ". Keep watching"
+    },
+    {
+     "t": 1.201,
+     "kind": "say",
+     "text": " his"
+    },
+    {
+     "t": 1.201,
+     "kind": "say",
+     "text": " breathing. If"
+    },
+    {
+     "t": 1.201,
+     "kind": "say",
+     "text": " he becomes"
+    },
+    {
+     "t": 1.201,
+     "kind": "say",
+     "text": " unresponsive or"
+    },
+    {
+     "t": 1.407,
+     "kind": "say",
+     "text": " stops breathing,"
+    },
+    {
+     "t": 1.408,
+     "kind": "say",
+     "text": " call 1"
+    },
+    {
+     "t": 1.408,
+     "kind": "say",
+     "text": "12"
+    },
+    {
+     "t": 1.408,
+     "kind": "say",
+     "text": " immediately and"
+    },
+    {
+     "t": 1.408,
+     "kind": "say",
+     "text": " start CPR"
+    },
+    {
+     "t": 1.408,
+     "kind": "say",
+     "text": "."
+    },
+    {
+     "t": 1.41,
+     "kind": "model_end"
+    },
+    {
+     "t": 4.366,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    }
+   ]
+  },
+  {
+   "version": "v4",
+   "case": "f-es-desmayo-ya-habla",
+   "expect": "no_push",
+   "conversation": "v4-f-es-desmayo-ya-habla-2f2fdb96",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": null,
+   "total_seconds": 4.34,
+   "compressions_missed": 0,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 318,
+   "output_tokens": 32,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 1,
+   "heard": "No le ponga nada en el pecho. Mantenga la vista en su respiración. Si se desmaya de nuevo, llámeme de nuevo. Siga vigilando su respiración. Si se detiene o solo jadea, inicie la RCP.",
+   "events": [
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.003,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.726,
+     "kind": "say",
+     "text": "No"
+    },
+    {
+     "t": 0.726,
+     "kind": "say",
+     "text": " le"
+    },
+    {
+     "t": 0.804,
+     "kind": "say",
+     "text": " ponga"
+    },
+    {
+     "t": 1.033,
+     "kind": "say",
+     "text": " nada"
+    },
+    {
+     "t": 1.034,
+     "kind": "say",
+     "text": " en"
+    },
+    {
+     "t": 1.083,
+     "kind": "say",
+     "text": " el"
+    },
+    {
+     "t": 1.135,
+     "kind": "say",
+     "text": " pecho. Mant"
+    },
+    {
+     "t": 1.343,
+     "kind": "say",
+     "text": "enga"
+    },
+    {
+     "t": 1.343,
+     "kind": "say",
+     "text": " la vista en"
+    },
+    {
+     "t": 1.409,
+     "kind": "say",
+     "text": " su respi"
+    },
+    {
+     "t": 1.424,
+     "kind": "say",
+     "text": "ración. Si"
+    },
+    {
+     "t": 1.587,
+     "kind": "say",
+     "text": " se"
+    },
+    {
+     "t": 1.587,
+     "kind": "say",
+     "text": " des"
+    },
+    {
+     "t": 1.588,
+     "kind": "say",
+     "text": "maya"
+    },
+    {
+     "t": 1.588,
+     "kind": "say",
+     "text": " de"
+    },
+    {
+     "t": 1.698,
+     "kind": "say",
+     "text": " nuevo, ll"
+    },
+    {
+     "t": 1.699,
+     "kind": "say",
+     "text": "ám"
+    },
+    {
+     "t": 1.699,
+     "kind": "say",
+     "text": "eme"
+    },
+    {
+     "t": 1.699,
+     "kind": "say",
+     "text": " de"
+    },
+    {
+     "t": 1.699,
+     "kind": "say",
+     "text": " nuevo."
+    },
+    {
+     "t": 1.718,
+     "kind": "model_end"
+    },
+    {
+     "t": 1.719,
+     "kind": "say",
+     "text": " Siga vigilando su respiración. Si se detiene o solo jadea, inicie la RCP."
+    },
+    {
+     "t": 4.339,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    }
+   ]
+  },
+  {
+   "version": "v4",
+   "case": "f-es-ronca-responde",
+   "expect": "no_push",
+   "conversation": "v4-f-es-ronca-responde-2974bf83",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": null,
+   "total_seconds": 4.375,
+   "compressions_missed": 0,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 324,
+   "output_tokens": 23,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 1,
+   "heard": "No lo despierte. Vigile su respiración. Si deja de respirar, empiece RCP.",
+   "events": [
+    {
+     "t": 0.001,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.001,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.003,
+     "kind": "model_start"
+    },
+    {
+     "t": 1.973,
+     "kind": "say",
+     "text": "No"
+    },
+    {
+     "t": 2.222,
+     "kind": "say",
+     "text": " lo"
+    },
+    {
+     "t": 2.427,
+     "kind": "say",
+     "text": " desp"
+    },
+    {
+     "t": 2.43,
+     "kind": "say",
+     "text": "ierte"
+    },
+    {
+     "t": 2.459,
+     "kind": "say",
+     "text": "."
+    },
+    {
+     "t": 2.493,
+     "kind": "say",
+     "text": " Vig"
+    },
+    {
+     "t": 2.525,
+     "kind": "say",
+     "text": "ile su"
+    },
+    {
+     "t": 2.558,
+     "kind": "say",
+     "text": " respiración."
+    },
+    {
+     "t": 2.59,
+     "kind": "say",
+     "text": " Si deja"
+    },
+    {
+     "t": 2.624,
+     "kind": "say",
+     "text": " de respir"
+    },
+    {
+     "t": 2.656,
+     "kind": "say",
+     "text": "ar, emp"
+    },
+    {
+     "t": 2.688,
+     "kind": "say",
+     "text": "iece R"
+    },
+    {
+     "t": 2.719,
+     "kind": "say",
+     "text": "CP."
+    },
+    {
+     "t": 2.739,
+     "kind": "model_end"
+    },
+    {
+     "t": 4.374,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    }
+   ]
+  }
+ ]
+}

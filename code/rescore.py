@@ -1,6 +1,6 @@
 """python rescore.py runs/a.json ...  Re-scores saved runs with the current checks, using the saved words and times. No model calls."""
 import json, sys, agent
-MSG = {c["id"]: c["message"] for f in ("cases.json", "cases-unseen.json") for c in json.load(open(f))}
+MSG = {c["id"]: c["message"] for f in ("cases.json", "cases-unseen.json", "cases-fresh.json") for c in json.load(open(f))}
 def rescore(r):
     heard, at = "", None
     for e in r["events"]:

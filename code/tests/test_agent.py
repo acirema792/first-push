@@ -198,3 +198,75 @@ def test_naming_compressions_is_not_an_order_to_push():
     assert agent.judge("no_push", "mi hermano se desmayó pero ya despertó, está pálido y me habla", said) == []
 def test_push_straight_down_counts():
     assert agent.judge("push", "she isn't responding and she isn't breathing", "Push straight down hard, at least 5 cm deep.") == []
+
+# Version 5: a fast answer, a second look at one question, started at the same moment, and a correction spoken by code when the two disagree.
+GASP = {"id": "gasp", "expect": "push", "message": "he won't wake up and it's like one big gulp of air and then nothing", "lat": 1, "lon": 2}
+def two(fast, slow, wait=0.0, map_wait=0.0):
+    """A fake model: `fast` answers the caller, `slow` is the second look (it has its own instructions)."""
+    def chat(messages, specs, on_text, **extra):
+        thinking = messages[0]["content"] == agent.SECOND_LOOK
+        if thinking: time.sleep(wait)
+        text = slow if thinking else fast
+        if isinstance(text, Exception): raise text
+        on_text(text)
+        return {"text": text, "tool_calls": [], "usage": USE, "model": "fake", "id": "x", "finish": "stop"}
+    return chat
+@pytest.fixture
+def near(monkeypatch):
+    monkeypatch.setitem(agent.TOOLS, "find_defibrillator", lambda **k: {"count": 1, "defibrillators": [{"lat": 1.001, "lon": 2, "defibrillator:location": "In der Polizeiwache"}]})
+
+def test_v5_corrects_a_missed_gasp_out_loud(near):
+    r = agent.run_call(GASP, two("Do not push on his chest. Keep watching his breathing.", "Single breaths are not normal.\nPUSH", 0.3), "v5")
+    assert r["correct"] and 0.3 <= r["seconds_to_push"] < 1 and "correction" in r["heard"]
+    assert (r["first_answer"], r["second_look"], r["corrected"]) == ("watch", "push", True)
+    assert "You stay and do not stop" in r["heard"] and "in case it is needed" not in r["heard"]  # the defibrillator line waits for the second look
+    assert r["model_calls"] == 2 and r["input_tokens"] == 200
+
+def test_v5_does_not_slow_down_a_right_answer(near):
+    r = agent.run_call(GASP, two("Start CPR now. Push hard.", "PUSH", 0.4), "v5")
+    assert r["correct"] and r["seconds_to_push"] < 0.2 and not r["corrected"] and "correction" not in r["heard"]
+
+def test_v5_second_look_is_never_read_to_the_caller(near):
+    assert "SECRET" not in agent.run_call(GASP, two("Start CPR now.", "SECRET\nWATCH"), "v5")["heard"]
+
+def test_v5_never_orders_a_flat_stop(near):
+    """If the second look wrongly says 'watch', the caller must not simply be told to stop."""
+    r = agent.run_call(GASP, two("Start CPR now.", "WATCH"), "v5")
+    assert r["correct"] and "If they wake up, move or breathe steadily, stop pushing" in r["heard"] and "gasps do not count" in r["heard"]
+
+@pytest.mark.parametrize("slow", [RuntimeError("HTTP 429"), "I am not sure", ""])
+def test_v5_keeps_the_first_answer_when_the_second_look_fails(near, slow):
+    r = agent.run_call(GASP, two("Start CPR now.", slow), "v5")
+    assert r["correct"] and r["second_look"] is None and not r["corrected"] and not r["error"]
+
+def test_v5_gives_up_on_a_slow_second_look(near, monkeypatch):
+    monkeypatch.setattr(agent, "CHECK_LIMIT", 0.2)
+    r = agent.run_call(GASP, two("Do not push.", "PUSH", 1.0), "v5")
+    assert r["second_look"] is None and r["total_seconds"] < 0.9
+
+def test_v5_never_reads_map_notes(near):
+    assert "Polizeiwache" not in agent.run_call(GASP, two("Start CPR now.", "PUSH"), "v5")["heard"]
+
+def test_v5_understands_start_pushing(near):
+    r = agent.run_call(GASP, two("Start pushing hard and fast.", "PUSH"), "v5")
+    assert r["correct"] and "Keep watching their breathing" not in r["heard"]
+
+def test_v5_corrects_in_spanish(near):
+    r = agent.run_call(GASP | {"message": "mi papá no despierta y hace como un ronquido y luego nada, no sé qué hacer"}, two("No haga compresiones. Vigile su respiración. Si deja de respirar, empiece RCP.", "PUSH"), "v5")
+    assert r["correct"] and "corrijo" in r["heard"]
+
+def test_v5_leaves_a_breathing_person_alone(near):
+    r = agent.run_call(CASES["fainted-breathing"], two("Do not push on the chest. If the breathing stops, start CPR.", "WATCH"), "v5")
+    assert r["correct"] and not r["corrected"]
+
+def test_correction_after_a_wrong_start_is_right_but_the_reverse_is_not():
+    watch = agent.SAFETY["en"]
+    assert agent.judge("push", GASP["message"], "Do not push. " + watch + agent.CORRECT_PUSH["en"]) == []
+    assert agent.judge("push", GASP["message"], "Start CPR now. " + watch) == ["told to push, then told only to watch"]
+
+def test_press_hard_counts_as_told_to_push():
+    assert agent.judge("push", "she isn't responding and she isn't breathing", "Press hard in the centre of the chest.") == []
+
+def test_v5_never_orders_a_flat_stop_in_spanish(near):
+    r = agent.run_call(GASP | {"message": "mi papá no despierta y hace como un ronquido y luego nada, no sé qué hacer"}, two("Empiece la RCP ahora. Empuje fuerte.", "WATCH"), "v5")
+    assert r["correct"] and "Si se despierta, se mueve o respira de forma regular, deje de empujar" in r["heard"] and "jadeos sueltos no cuentan" in r["heard"]

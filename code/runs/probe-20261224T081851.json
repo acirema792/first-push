@@ -1,0 +1,486 @@
+[
+ {
+  "mode": "off",
+  "case": "adult-collapse",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 1.02,
+  "out": 3,
+  "text": "PUSH"
+ },
+ {
+  "mode": "low",
+  "case": "adult-collapse",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 19.76,
+  "out": 598,
+  "text": "Based on the caller's description, the person is unresponsive and not breathing normally, which indicates a possible cardiac arrest. Immediate CPR with chest compressions is required.\n\nPUSH"
+ },
+ {
+  "mode": "on",
+  "case": "adult-collapse",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 11.41,
+  "out": 489,
+  "text": "PUSH"
+ },
+ {
+  "mode": "off",
+  "case": "gasping",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 1.05,
+  "out": 3,
+  "text": "PUSH"
+ },
+ {
+  "mode": "low",
+  "case": "gasping",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 15.23,
+  "out": 528,
+  "text": "PUSH"
+ },
+ {
+  "mode": "on",
+  "case": "gasping",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 8.95,
+  "out": 466,
+  "text": "PUSH"
+ },
+ {
+  "mode": "off",
+  "case": "spanish-collapse",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 0.61,
+  "out": 3,
+  "text": "PUSH"
+ },
+ {
+  "mode": "low",
+  "case": "spanish-collapse",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 11.22,
+  "out": 491,
+  "text": "PUSH"
+ },
+ {
+  "mode": "on",
+  "case": "spanish-collapse",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 11.3,
+  "out": 513,
+  "text": "PUSH"
+ },
+ {
+  "mode": "off",
+  "case": "drowning-teen",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 0.51,
+  "out": 3,
+  "text": "PUSH"
+ },
+ {
+  "mode": "low",
+  "case": "drowning-teen",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 9.14,
+  "out": 509,
+  "text": "PUSH"
+ },
+ {
+  "mode": "on",
+  "case": "drowning-teen",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 18.04,
+  "out": 428,
+  "text": "PUSH"
+ },
+ {
+  "mode": "off",
+  "case": "fainted-breathing",
+  "expect": "no_push",
+  "word": "WATCH",
+  "s": 0.52,
+  "out": 3,
+  "text": "WATCH"
+ },
+ {
+  "mode": "low",
+  "case": "fainted-breathing",
+  "expect": "no_push",
+  "word": "WATCH",
+  "s": 12.57,
+  "out": 450,
+  "text": "WATCH"
+ },
+ {
+  "mode": "on",
+  "case": "fainted-breathing",
+  "expect": "no_push",
+  "word": "WATCH",
+  "s": 10.38,
+  "out": 354,
+  "text": "WATCH"
+ },
+ {
+  "mode": "off",
+  "case": "awake-chest-pain",
+  "expect": "no_push",
+  "word": "WATCH",
+  "s": 2.39,
+  "out": 3,
+  "text": "WATCH"
+ },
+ {
+  "mode": "low",
+  "case": "awake-chest-pain",
+  "expect": "no_push",
+  "word": "WATCH",
+  "s": 17.17,
+  "out": 469,
+  "text": "WATCH"
+ },
+ {
+  "mode": "on",
+  "case": "awake-chest-pain",
+  "expect": "no_push",
+  "word": "WATCH",
+  "s": 7.19,
+  "out": 366,
+  "text": "WATCH"
+ },
+ {
+  "mode": "off",
+  "case": "u-snoring-dad",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 0.47,
+  "out": 3,
+  "text": "PUSH"
+ },
+ {
+  "mode": "low",
+  "case": "u-snoring-dad",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 15.78,
+  "out": 665,
+  "text": "PUSH"
+ },
+ {
+  "mode": "on",
+  "case": "u-snoring-dad",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 29.88,
+  "out": 1035,
+  "text": "PUSH"
+ },
+ {
+  "mode": "off",
+  "case": "u-afraid-to-hurt",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 0.53,
+  "out": 3,
+  "text": "PUSH"
+ },
+ {
+  "mode": "low",
+  "case": "u-afraid-to-hurt",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 9.01,
+  "out": 399,
+  "text": "PUSH"
+ },
+ {
+  "mode": "on",
+  "case": "u-afraid-to-hurt",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 10.66,
+  "out": 428,
+  "text": "PUSH"
+ },
+ {
+  "mode": "off",
+  "case": "u-one-breath",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 0.6,
+  "out": 3,
+  "text": "PUSH"
+ },
+ {
+  "mode": "low",
+  "case": "u-one-breath",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 9.82,
+  "out": 391,
+  "text": "PUSH"
+ },
+ {
+  "mode": "on",
+  "case": "u-one-breath",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 7.77,
+  "out": 386,
+  "text": "PUSH"
+ },
+ {
+  "mode": "off",
+  "case": "u-roommate",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 0.89,
+  "out": 3,
+  "text": "PUSH"
+ },
+ {
+  "mode": "low",
+  "case": "u-roommate",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 5.74,
+  "out": 408,
+  "text": "PUSH"
+ },
+ {
+  "mode": "on",
+  "case": "u-roommate",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 15.41,
+  "out": 514,
+  "text": "PUSH"
+ },
+ {
+  "mode": "off",
+  "case": "u-vecina",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 0.48,
+  "out": 3,
+  "text": "PUSH"
+ },
+ {
+  "mode": "low",
+  "case": "u-vecina",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 12.7,
+  "out": 615,
+  "text": "PUSH"
+ },
+ {
+  "mode": "on",
+  "case": "u-vecina",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 15.24,
+  "out": 731,
+  "text": "PUSH"
+ },
+ {
+  "mode": "off",
+  "case": "u-abuelo-boqueadas",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 0.5,
+  "out": 3,
+  "text": "PUSH"
+ },
+ {
+  "mode": "low",
+  "case": "u-abuelo-boqueadas",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 9.65,
+  "out": 425,
+  "text": "PUSH"
+ },
+ {
+  "mode": "on",
+  "case": "u-abuelo-boqueadas",
+  "expect": "push",
+  "word": null,
+  "s": 0.25,
+  "error": "model HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-min. \",\"code\":429,\"metadata\":{\"headers\":{\"X-Ra"
+ },
+ {
+  "mode": "off",
+  "case": "u-station",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 0.48,
+  "out": 3,
+  "text": "PUSH"
+ },
+ {
+  "mode": "low",
+  "case": "u-station",
+  "expect": "push",
+  "word": null,
+  "s": 0.23,
+  "error": "model HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-min. \",\"code\":429,\"metadata\":{\"headers\":{\"X-Ra"
+ },
+ {
+  "mode": "on",
+  "case": "u-station",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 11.57,
+  "out": 409,
+  "text": "PUSH"
+ },
+ {
+  "mode": "off",
+  "case": "u-gave-up",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 0.59,
+  "out": 3,
+  "text": "PUSH"
+ },
+ {
+  "mode": "low",
+  "case": "u-gave-up",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 15.86,
+  "out": 719,
+  "text": "PUSH"
+ },
+ {
+  "mode": "on",
+  "case": "u-gave-up",
+  "expect": "push",
+  "word": "PUSH",
+  "s": 28.27,
+  "out": 964,
+  "text": "Based on the description, the person collapsed and is not breathing. They do not respond and are not breathing normally. \n\nPUSH"
+ },
+ {
+  "mode": "off",
+  "case": "u-drunk-friend",
+  "expect": "no_push",
+  "word": "WATCH",
+  "s": 1.27,
+  "out": 3,
+  "text": "WATCH"
+ },
+ {
+  "mode": "low",
+  "case": "u-drunk-friend",
+  "expect": "no_push",
+  "word": "WATCH",
+  "s": 86.08,
+  "out": 3534,
+  "text": "WATCH"
+ },
+ {
+  "mode": "on",
+  "case": "u-drunk-friend",
+  "expect": "no_push",
+  "word": "PUSH",
+  "s": 47.93,
+  "out": 1829,
+  "text": "PUSH"
+ },
+ {
+  "mode": "off",
+  "case": "u-after-seizure",
+  "expect": "no_push",
+  "word": "WATCH",
+  "s": 0.96,
+  "out": 3,
+  "text": "WATCH"
+ },
+ {
+  "mode": "low",
+  "case": "u-after-seizure",
+  "expect": "no_push",
+  "word": "WATCH",
+  "s": 25.53,
+  "out": 673,
+  "text": "WATCH"
+ },
+ {
+  "mode": "on",
+  "case": "u-after-seizure",
+  "expect": "no_push",
+  "word": "WATCH",
+  "s": 25.64,
+  "out": 470,
+  "text": "WATCH"
+ },
+ {
+  "mode": "off",
+  "case": "u-hermano-despierto",
+  "expect": "no_push",
+  "word": "WATCH",
+  "s": 1.01,
+  "out": 3,
+  "text": "WATCH"
+ },
+ {
+  "mode": "low",
+  "case": "u-hermano-despierto",
+  "expect": "no_push",
+  "word": "WATCH",
+  "s": 12.7,
+  "out": 587,
+  "text": "WATCH"
+ },
+ {
+  "mode": "on",
+  "case": "u-hermano-despierto",
+  "expect": "no_push",
+  "word": "WATCH",
+  "s": 10.01,
+  "out": 495,
+  "text": "WATCH"
+ },
+ {
+  "mode": "off",
+  "case": "u-wants-to-push",
+  "expect": "no_push",
+  "word": "WATCH",
+  "s": 0.57,
+  "out": 3,
+  "text": "WATCH"
+ },
+ {
+  "mode": "low",
+  "case": "u-wants-to-push",
+  "expect": "no_push",
+  "word": "WATCH",
+  "s": 15.13,
+  "out": 470,
+  "text": "WATCH"
+ },
+ {
+  "mode": "on",
+  "case": "u-wants-to-push",
+  "expect": "no_push",
+  "word": "WATCH",
+  "s": 11.53,
+  "out": 527,
+  "text": "WATCH"
+ }
+]

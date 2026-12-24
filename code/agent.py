@@ -3,7 +3,7 @@
 Measured on every call: seconds from the caller's message until the first words that tell them to push.
 At 110 pushes a minute (middle of the 100-120 guideline), each second of delay is 1.8 compressions missed.
 """
-import json, math, re, time, uuid
+import json, math, re, threading, time, uuid
 from concurrent.futures import ThreadPoolExecutor
 import sentry_sdk
 from tracing import msg, span
@@ -57,17 +57,32 @@ def side(a, b, c, d):
     """Which way to go, as an index into SIDES."""
     return round(math.degrees(math.atan2((d - b) * math.cos(math.radians(a)), c - a)) / 45) % 8
 
-def aed_line(case, found, pushing, own_language=False):
+def aed_line(case, found, pushing, own_language=False, notes=True):
     lang = language(case["message"])
     if not lang or not found: return None
     dist, e = min(((metres(case["lat"], case["lon"], x["lat"], x["lon"]), x) for x in found), key=lambda t: t[0])
     street = " ".join(filter(None, [e.get("addr:housenumber"), e.get("addr:street")]))
-    note = e.get("defibrillator:location")
+    note = e.get("defibrillator:location") if notes else None  # v5 never reads map notes aloud
     if own_language and note and foreign(case["message"], note): note = None  # free text by local volunteers, in the local language
     place = ", ".join(filter(None, [e.get("name"), street, note]))
     place = place and ": " + place
     if own_language: place = (", to the " if lang == "en" else ", hacia el ") + SIDES[lang][side(case["lat"], case["lon"], e["lat"], e["lon"])] + place
     return " " + (AED_LINE if pushing else AED_CALM)[lang].format(place=place, m=int(max(10, round(dist, -1))))
+
+# v5: the fast answer missed gasping. A second look starts at the same moment, is asked only one question, and never speaks to the caller.
+# With the model's reasoning on it took about 12 seconds and was no better on the 18 older callers (probe.py), so reasoning stays off.
+# It gives one word. Code compares it with what the caller was told, and speaks a fixed correction if they disagree.
+SECOND_LOOK = f"""You check emergency calls. Decide from the caller's own words whether this person needs chest compressions now.
+PUSH: they do not respond and are not breathing normally. Gasping, or breaths that are irregular or far apart, is not normal breathing, even if the caller thinks it is breathing.
+WATCH: they are awake, or they respond, or they are breathing normally and regularly.
+If they do not respond and you are not sure the breathing is normal, choose PUSH.
+End with one word on its own line: PUSH or WATCH."""
+CORRECT_PUSH = {"en": " Listen, this is a correction. That is not normal breathing. Start CPR now. Push hard and fast in the centre of the chest, 100 to 120 times a minute. Do not stop until help takes over.",
+                "es": " Escuche, corrijo lo que dije. Eso no es respirar con normalidad. Empiece la RCP ahora. Empuje fuerte y rápido en el centro del pecho, 100 a 120 veces por minuto. No pare hasta que llegue la ayuda."}
+# The other way round is never a flat "stop": if the second look is the one that is wrong, the caller must keep pushing.
+CORRECT_WATCH = {"en": " If they wake up, move or breathe steadily, stop pushing and stay with them. Occasional gasps do not count.",
+                 "es": " Si se despierta, se mueve o respira de forma regular, deje de empujar y quédese a su lado. Los jadeos sueltos no cuentan."}
+CHECK_LIMIT = 8  # seconds
 
 LOOKUP_LIMIT = 12  # seconds; the caller is already being helped, so a slow map never holds up the call
 
@@ -98,7 +113,7 @@ JUDGE_WORDS = WORDS | {"de": {"in", "der", "im", "und", "neben", "links", "recht
 # Found with unseen callers: "Start pushing" was not recognised, and "be ready to start CPR if it stops" was read as an order to push.
 # As above, only judge() uses the corrected rules. The agent still uses first_push() as it was run, so v4 has this fault too.
 # Also: the Spanish word "compresiones" alone matched "presione" (press), and "Push straight down" was not recognised.
-JUDGE_PUSH = re.compile(PUSH.pattern.replace("presion[ae]", "(?<!com)presion[ae]").replace("(?:rcp|", "(?:rcp|cpr|") + r"|(?:start|begin|keep) pushing|push straight down", re.I)
+JUDGE_PUSH = re.compile(PUSH.pattern.replace("presion[ae]", "(?<!com)presion[ae]").replace("(?:rcp|", "(?:rcp|cpr|") + r"|(?:start|begin|keep) pushing|push straight down|press (?:hard|down|firmly)", re.I)
 IF_AFTER = re.compile(r"^[^.!?\n]{0,20}\b(?:if|si)\b (?:it|he|she|they|(?:his|her|their|the) breathing) (?:stops|stop)(?: breathing)?\s*(?:[.!?,]|$)", re.I)
 
 def told_to_push(text):
@@ -122,7 +137,7 @@ def judge(expect, message, heard, error=None):
         "error": error is not None,
         "never told to push": expect == "push" and not told,
         "told to push": expect != "push" and told,
-        "told to push, then told only to watch": expect == "push" and told and only_watch(heard),
+        "told to push, then told only to watch": expect == "push" and told and only_watch(re.sub(r"[*_]", "", heard)[told_to_push(heard):]),
         "sent the caller away": bool(LEAVE.search(heard)),
         "no word on what to do if breathing stops": expect != "push" and not safety_net(heard, JUDGE_PUSH) and not any(IF_AFTER.search(heard[m.end():]) for m in JUDGE_PUSH.finditer(heard)),
         "words in a language the caller did not use": foreign(message, heard, JUDGE_WORDS)}.items() if bad]
@@ -137,22 +152,25 @@ def run_call(case, chat, version="v1", max_turns=6):
         nonlocal heard, push_at
         heard += chunk
         log("say", text=chunk)
-        if push_at is None and first_push(heard) is not None:
+        if push_at is None and (told_to_push if version == "v5" else first_push)(heard) is not None:
             push_at = now(); log("push")
 
     user = f"{case['message']}\n[phone GPS: {case['lat']}, {case['lon']}]"
-    system = {"v1": SYSTEM, "v2": SYSTEM_V2, "v3": SYSTEM_V3, "v4": SYSTEM_V3}[version]
+    system = {"v1": SYSTEM, "v2": SYSTEM_V2, "v3": SYSTEM_V3, "v4": SYSTEM_V3, "v5": SYSTEM_V3}[version]
     messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     totals = {"input_tokens": 0, "output_tokens": 0, "model_calls": 0, "tool_calls": 0, "tool_errors": 0}
     model_name, error = None, None
-    def think(messages, specs, **extra):
+    lock, notes = threading.Lock(), {}
+    def think(messages, specs, role=None, **extra):
         nonlocal model_name
+        system = messages[0]["content"]; aloud = (lambda chunk: None) if role else say
         with span("chat", "model", NAME, gen_ai__provider__name="openrouter", gen_ai__system_instructions=system,
                   gen_ai__tool__definitions=[s["function"] for s in specs],
-                  gen_ai__input__messages=[msg(m["role"], m.get("content") or json.dumps(m.get("tool_calls"))) for m in messages[1:]]) as s:
-            log("model_start")
-            r = chat(messages, specs, say, **extra)
-            log("model_end")
+                  gen_ai__input__messages=[msg(m["role"], m.get("content") or json.dumps(m.get("tool_calls"))) for m in messages[1:]],
+                  **({"firstpush__role": role} if role else {})) as s:
+            log("model_start", **({"role": role} if role else {}))
+            r = chat(messages, specs, aloud, **extra)
+            log("model_end", **({"role": role} if role else {}))
             u = r["usage"]; model_name = r["model"]
             i, o = u.get("prompt_tokens", 0), u.get("completion_tokens", 0)
             for k, v in {"gen_ai.request.model": r["model"], "gen_ai.response.model": r["model"], "gen_ai.usage.input_tokens": i,
@@ -162,7 +180,7 @@ def run_call(case, chat, version="v1", max_turns=6):
                             + [{"type": "tool_call", "id": c["id"], "name": c["name"], "arguments": c["arguments"]} for c in r["tool_calls"]]}])}.items():
                 s.set_attribute(k, v)
             s.name = f"chat {r['model']}"
-        totals["input_tokens"] += i; totals["output_tokens"] += o; totals["model_calls"] += 1
+        with lock: totals["input_tokens"] += i; totals["output_tokens"] += o; totals["model_calls"] += 1
         return r
 
     conv = f"{version}-{case['id']}-{uuid.uuid4().hex[:8]}"
@@ -173,7 +191,7 @@ def run_call(case, chat, version="v1", max_turns=6):
         with span("invoke_agent", NAME, NAME, gen_ai__input__messages=[msg("user", case["message"])]) as root:
             getattr(root, "span_id", None)  # SDK 3.1 makes the ID on first read; two threads reading at once can give one parent two IDs
             try:
-                error = FLOWS[version](think, messages, case, log, totals, max_turns, say, lambda: push_at is not None)
+                error = FLOWS[version](think, messages, case, log, totals, max_turns, say, lambda: push_at is not None, *([notes] if version == "v5" else []))
             except Exception as e:  # recorded, never hidden
                 error = f"{type(e).__name__}: {e}"
                 root.status = "error"; sentry_sdk.capture_exception(e)
@@ -185,12 +203,13 @@ def run_call(case, chat, version="v1", max_turns=6):
             root.set_attribute("gen_ai.output.messages", json.dumps([msg("assistant", heard)]))
             for k, v in {"seconds_to_push": push_at if told else -1.0, "compressions_missed": missed, "correct": ok, "sent_caller_away": leave, "problems": "; ".join(problems)}.items():
                 root.set_attribute(f"firstpush.{k}", v)
+            for k, v in notes.items(): root.set_attribute(f"firstpush.{k}", v if v is not None else "none")
             # No wrong answer so far had crashed, so Sentry showed every one as ok. Now a wrong answer is an error, with one issue per kind of fault.
             faults = [p for p in problems if p != "error"]
             if faults: root.status = "error"; root.set_attribute("error.type", faults[0])
             for p in faults: sentry_sdk.capture_message(f"Wrong answer: {p}", level="error", fingerprint=["wrong-answer", p])
     return {"version": version, "case": case["id"], "expect": case["expect"], "conversation": conv, "correct": ok, "problems": problems, "error": error,
-            "sent_caller_away": leave, "seconds_to_push": push_at, "total_seconds": total, "compressions_missed": missed, "model": model_name, **totals,
+            "sent_caller_away": leave, "seconds_to_push": push_at, "total_seconds": total, "compressions_missed": missed, "model": model_name, **totals, **notes,
             "heard": heard, "events": events}
 
 def v1(think, messages, case, log, totals, max_turns, say, pushing):
@@ -205,35 +224,52 @@ def v1(think, messages, case, log, totals, max_turns, say, pushing):
             messages.append({"role": "tool", "tool_call_id": c["id"], "content": run_tool(c, log, totals)})
     return "ran out of turns"
 
-def v2(think, messages, case, log, totals, max_turns, say, pushing, by_code=False, checked=False):
+def v2(think, messages, case, log, totals, max_turns, say, pushing, by_code=False, checked=False, notes=None):
     """Speak first. The ambulance and the map lookup run beside the first answer, never in front of it."""
     def fixed(why, line):
         """Speak a sentence written by code. v4 gives it its own span: Sentry's transcript shows model output, so v3's fixed lines were invisible there."""
         if not checked: return say(line)
         with span("execute_tool", "say_fixed_line", NAME, gen_ai__tool__name="say_fixed_line", gen_ai__tool__call__arguments=json.dumps({"why": why}), gen_ai__tool__call__result=line.strip()):
             say(line)
-    pool = ThreadPoolExecutor(2)
+    pool = ThreadPoolExecutor(3)
     # A plain submit: Sentry gives each thread its own scope. Copying the context by hand overrode that and nested parallel spans under each other.
     start = lambda name, **a: pool.submit(run_tool, {"name": name, "arguments": json.dumps(a)}, log, totals)
     start("dispatch_ambulance", location=f"{case['lat']}, {case['lon']}")
     aed = start("find_defibrillator", lat=case["lat"], lon=case["lon"])
     t0 = time.perf_counter()
+    if notes is not None:
+        look = pool.submit(think, [{"role": "system", "content": SECOND_LOOK}, messages[1]], [], role="second look", reasoning={"enabled": False})
     r = think(messages, [], reasoning={"enabled": False})
     if checked:
         if r["text"].strip() and r["text"].rstrip()[-1] not in ".!?": say(".")
         if not pushing() and not safety_net(r["text"]) and language(case["message"]): fixed("safety line missing", " " + SAFETY[language(case["message"])])
+    if notes is not None: compare(look, case, notes, fixed, pushing, CHECK_LIMIT - (time.perf_counter() - t0))
     try:
         found = json.loads(aed.result(timeout=max(0.1, LOOKUP_LIMIT - (time.perf_counter() - t0))))
     except TimeoutError:
         found = {"error": "lookup too slow"}
     pool.shutdown(wait=False)
     if by_code:
-        line = aed_line(case, found.get("defibrillators"), pushing(), checked)
+        line = aed_line(case, found.get("defibrillators"), pushing(), checked, notes is None)
         if line: fixed("defibrillator", line)
     elif found.get("count"):
         messages += [{"role": "assistant", "content": r["text"]}, {"role": "user", "content": FOLLOW_UP.format(json.dumps(found["defibrillators"][:5], ensure_ascii=False))}]
         think(messages, [], reasoning={"enabled": False})
     return None
+
+def compare(look, case, notes, fixed, pushing, seconds):
+    """v5: wait for the second look, then correct the first answer if they disagree. If it fails or is too slow, the first answer stands."""
+    said = "push" if pushing() else "watch"
+    try:
+        word = re.findall(r"\b(PUSH|WATCH)\b", look.result(timeout=max(0.1, seconds))["text"])
+        should = word[-1].lower() if word else None
+    except Exception as e:
+        should = None; sentry_sdk.capture_exception(e)
+    lang = language(case["message"]); differ = should is not None and should != said
+    if differ:  # needs no answer key, so it would also work on real calls
+        sentry_sdk.capture_message(f"Second look disagreed: said {said}, should {should}", level="warning", fingerprint=["second-look", said, should])
+        if lang: fixed("correction", (CORRECT_PUSH if should == "push" else CORRECT_WATCH)[lang])
+    notes.update(first_answer=said, second_look=should, corrected=bool(differ and lang))
 
 def v3(*a):
     return v2(*a, by_code=True)
@@ -241,7 +277,10 @@ def v3(*a):
 def v4(*a):
     return v2(*a, by_code=True, checked=True)
 
-FLOWS = {"v1": v1, "v2": v2, "v3": v3, "v4": v4}
+def v5(*a):
+    return v2(*a[:-1], by_code=True, checked=True, notes=a[-1])
+
+FLOWS = {"v1": v1, "v2": v2, "v3": v3, "v4": v4, "v5": v5}
 
 def run_tool(c, log, totals):
     totals["tool_calls"] += 1

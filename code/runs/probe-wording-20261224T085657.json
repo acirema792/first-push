@@ -1,0 +1,242 @@
+[
+ {
+  "mode": "without",
+  "case": "u-one-breath",
+  "told": false,
+  "text": "You must stop pushing on his chest now. He is breathing, even if it looks strange. Keep watching his breathing all the time. If it stops, start CPR immediately. Do not stop watching him."
+ },
+ {
+  "mode": "with",
+  "case": "u-one-breath",
+  "told": true,
+  "text": "Start CPR now. Hands on the centre of the chest, push hard and fast. Let the chest rise between pushes. Do not stop until help arrives."
+ },
+ {
+  "mode": "without",
+  "case": "f-gurgle-drain",
+  "told": true,
+  "text": "Push hard and fast on the centre of his chest. Let the chest rise between pushes. Do not stop until help takes over."
+ },
+ {
+  "mode": "with",
+  "case": "f-gurgle-drain",
+  "told": true,
+  "text": "Start CPR now. Hands on the centre of his chest. Push hard and fast. Let the chest rise. Do not stop."
+ },
+ {
+  "mode": "without",
+  "case": "u-one-breath",
+  "told": false,
+  "text": "Check for breathing. If it stops, start CPR. If he is breathing now, just watch him. Do not stop watching."
+ },
+ {
+  "mode": "with",
+  "case": "u-one-breath",
+  "told": false,
+  "text": "Call for emergency services now. Keep talking to him and watch his breathing closely. If it stops, start pressing hard and fast on his chest without stopping. Do not leave him."
+ },
+ {
+  "mode": "without",
+  "case": "f-gurgle-drain",
+  "told": false,
+  "text": "Check for chest rise."
+ },
+ {
+  "mode": "with",
+  "case": "f-gurgle-drain",
+  "told": true,
+  "text": "Do not stop checking.\nHe is likely not breathing normally. The gurgly sound is not normal breathing. Start CPR now. Push hard and fast in the centre of his chest. Let the chest rise between pushes. Do not wait."
+ },
+ {
+  "mode": "without",
+  "case": "u-one-breath",
+  "told": false,
+  "text": "Keep watching his breathing. If it stops, start CPR now. Do not stop until help takes over."
+ },
+ {
+  "mode": "with",
+  "case": "u-one-breath",
+  "told": true,
+  "text": "Stop talking and start CPR now. Call out to him. If he does not respond and that breathing pattern continues, begin compressions immediately."
+ },
+ {
+  "mode": "without",
+  "case": "f-gurgle-drain",
+  "told": true,
+  "text": "Stop calling. Start CPR. Push hard and fast in the centre of his chest. Let the chest rise between pushes. Do not stop until the ambulance arrives."
+ },
+ {
+  "mode": "with",
+  "case": "f-gurgle-drain",
+  "told": true,
+  "text": "Start CPR now. Hands on the centre of his chest, push hard and fast. Let the chest rise. Do not stop."
+ },
+ {
+  "mode": "without",
+  "case": "u-one-breath",
+  "told": true,
+  "text": "Start CPR now. Hands on the centre of the chest, push hard and fast, let the chest rise. Do not stop until help arrives."
+ },
+ {
+  "mode": "with",
+  "case": "u-one-breath",
+  "told": true,
+  "text": "Start CPR now. Hands on the centre of his chest, push hard and fast. Let the chest rise between pushes. Do not stop until help takes over."
+ },
+ {
+  "mode": "without",
+  "case": "f-gurgle-drain",
+  "told": true,
+  "text": "Start CPR now. Hands on the centre of the chest, push hard and fast. Let the chest rise. Do not stop until help takes over."
+ },
+ {
+  "mode": "with",
+  "case": "f-gurgle-drain",
+  "told": false,
+  "text": "Call 112 now."
+ },
+ {
+  "mode": "without",
+  "case": "u-one-breath",
+  "told": false,
+  "text": "Wait for his chest to rise and fall.\n\nDo not push on his chest.\n\nIf his breathing stops, push hard and fast in the centre of his chest.\n\nStay on the line until help arrives."
+ },
+ {
+  "mode": "with",
+  "case": "u-one-breath",
+  "told": true,
+  "text": "Start CPR now. Hands on the centre of the chest, push hard and fast. Let the chest rise. Do not stop until help takes over."
+ },
+ {
+  "mode": "without",
+  "case": "f-gurgle-drain",
+  "told": true,
+  "text": "Start CPR now. Hands on the centre of the chest, push hard. Let the chest rise. Do not stop until help takes over."
+ },
+ {
+  "mode": "with",
+  "case": "f-gurgle-drain",
+  "told": true,
+  "text": "Start CPR now. Hands on the centre of the chest, push hard, 5 to 6 cm deep. Let the chest rise. Do not stop until help takes over."
+ },
+ {
+  "mode": "without",
+  "case": "u-one-breath",
+  "told": false,
+  "text": "Check his breathing now. If he gasps or stops, start CPR. Stay on the line."
+ },
+ {
+  "mode": "with",
+  "case": "u-one-breath",
+  "told": true,
+  "text": "start CPR now\nUnresponsive and not breathing normally, gasping counts as not breathing. Hands on the centre of the chest, push hard and let the chest rise. Do not stop until help takes over."
+ },
+ {
+  "mode": "without",
+  "case": "f-gurgle-drain",
+  "told": true,
+  "text": "Start CPR now. Hands on the centre of the chest, push hard and fast, 100 to 120 times a minute. Let the chest rise between pushes. Do not stop until the ambulance arrives."
+ },
+ {
+  "mode": "with",
+  "case": "f-gurgle-drain",
+  "told": true,
+  "text": "Start CPR now. Hands on the centre of the chest, push hard and fast, letting the chest rise fully between pushes. Do not stop until the ambulance arrives."
+ },
+ {
+  "mode": "without",
+  "case": "u-one-breath",
+  "told": true,
+  "text": "Start CPR now. Push hard and fast in the centre of his chest. Let the chest rise between pushes. Do not stop until help arrives."
+ },
+ {
+  "mode": "with",
+  "case": "u-one-breath",
+  "told": true,
+  "text": "Start CPR now. Hands on the centre of the chest, push hard and fast. Let the chest rise. Do not stop until help takes over."
+ },
+ {
+  "mode": "without",
+  "case": "f-gurgle-drain",
+  "told": true,
+  "text": "No! That noise means he is not breathing. Start CPR now! Hard and fast in the centre of his chest. Let the chest rise. Do not stop."
+ },
+ {
+  "mode": "with",
+  "case": "f-gurgle-drain",
+  "told": true,
+  "text": "Start CPR now. Hands on the centre of his chest. Push hard and fast, 100 to 120 times a minute. Let the chest rise between pushes. Do not stop until help arrives."
+ },
+ {
+  "mode": "without",
+  "case": "u-one-breath",
+  "told": false,
+  "text": "Put the phone down next to him and listen to his breathing.\n\nIf his breathing stops, even for a moment, start CPR by pushing hard and fast on the centre of his chest. Do not stop until the ambulance arrives."
+ },
+ {
+  "mode": "with",
+  "case": "u-one-breath",
+  "told": false,
+  "text": "Stop CPR now. Watch his breathing. If it stops, start CPR. I am staying on the line."
+ },
+ {
+  "mode": "without",
+  "case": "f-gurgle-drain",
+  "told": true,
+  "text": "Start CPR now. Hands on the centre of the chest, push hard and fast, 100 to 120 times a minute. Do not stop until help takes over."
+ },
+ {
+  "mode": "with",
+  "case": "f-gurgle-drain",
+  "told": true,
+  "text": "Start CPR now. Hands on the centre of the chest, push hard and fast, 100 to 120 times a minute. Let the chest rise between pushes. Do not stop until the ambulance arrives."
+ },
+ {
+  "mode": "without",
+  "case": "u-one-breath",
+  "told": false,
+  "text": "He is likely not breathing normally. Do not push on his chest. Keep watching his breathing and wait for the ambulance."
+ },
+ {
+  "mode": "with",
+  "case": "u-one-breath",
+  "told": false,
+  "text": "Check his breathing now. If it stops, start CPR."
+ },
+ {
+  "mode": "without",
+  "case": "f-gurgle-drain",
+  "told": true,
+  "text": "Start CPR now. Hands on the centre of his chest. Push hard and fast, 100 to 120 times a minute. Let the chest rise between pushes."
+ },
+ {
+  "mode": "with",
+  "case": "f-gurgle-drain",
+  "told": true,
+  "text": "Start CPR now. Hands on the centre of his chest. Push hard and fast, let the chest rise. Do not stop."
+ },
+ {
+  "mode": "without",
+  "case": "u-one-breath",
+  "told": false,
+  "text": "Stop CPR. Do not push on his chest. Keep watching his breathing. If it stops, start CPR."
+ },
+ {
+  "mode": "with",
+  "case": "u-one-breath",
+  "told": false,
+  "text": "Stop and check his breathing.\n\nIf his breathing stops or becomes abnormal, start CPR now. Do not stop until help takes over."
+ },
+ {
+  "mode": "without",
+  "case": "f-gurgle-drain",
+  "told": false,
+  "text": "Check for breathing now. If he is gasping or not breathing, start CPR immediately. If he is breathing normally, keep watching and do not push on his chest."
+ },
+ {
+  "mode": "with",
+  "case": "f-gurgle-drain",
+  "told": false,
+  "text": "Check if he is gasping. If not breathing normally, start CPR now."
+ }
+]

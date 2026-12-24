@@ -24,7 +24,8 @@ if __name__ == "__main__":
     out = []
     for i in range(repeats):
         for c in cases:
-            r = agent.run_call(c, stream_chat, version); out.append(r)
+            t = time.time(); r = agent.run_call(c, stream_chat, version); out.append(r)
+            time.sleep(max(0, float(os.environ.get("FP_PACE", 0)) - (time.time() - t)))  # the free tier allows 20 model calls a minute
             print(f"{r['case']:18} ok={r['correct']} push={r['seconds_to_push']} missed={r['compressions_missed']} total={r['total_seconds']}s "
                   f"calls={r['model_calls']}/{r['tool_calls']} tok={r['input_tokens']}/{r['output_tokens']} {r['error'] or ''}"[:260], flush=True)
     f = HERE / "runs" / f"{os.environ.get('FP_PREFIX', '')}{version}-{time.strftime('%Y%m%dT%H%M%S')}.json"

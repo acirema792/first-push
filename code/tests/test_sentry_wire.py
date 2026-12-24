@@ -86,3 +86,20 @@ def test_a_wrong_answer_is_an_error_in_sentry(monkeypatch):
 def test_a_right_answer_stays_ok_in_sentry(monkeypatch):
     root, events = graded(monkeypatch, "Do not push on his chest. If the breathing stops, start CPR.")
     assert root["status"] == "ok" and events == [] and "error.type" not in root["attributes"]
+
+def test_v5_disagreement_is_visible_in_sentry(monkeypatch):
+    """No answer key is needed for this one: the two answers disagree, so it also works on real calls."""
+    from test_agent import GASP, two
+    Capture.items = []
+    sentry_sdk.init(dsn="https://k@o1.ingest.sentry.io/1", traces_sample_rate=1.0, transport=Capture)
+    monkeypatch.setitem(agent.TOOLS, "find_defibrillator", lambda **k: {"count": 0, "defibrillators": []})
+    agent.run_call(GASP, two("Do not push on his chest.", "PUSH", 0.2), "v5"); sentry_sdk.flush(5)
+    out = [s for t, b in Capture.items if t == "span" for s in json.loads(b)["items"]]
+    events = [json.loads(b) for t, b in Capture.items if t == "event"]
+    sentry_sdk.get_client().close(); sentry_sdk.init()
+    root = next(s for s in out if val(s["attributes"]["gen_ai.operation.name"]) == "invoke_agent")
+    looks = [s for s in out if val(s["attributes"].get("firstpush.role", "")) == "second look"]
+    said = [s for s in out if "correction" in str(val(s["attributes"].get("gen_ai.tool.call.arguments", "")))]
+    assert val(root["attributes"]["firstpush.corrected"]) is True and root["status"] == "ok"
+    assert len(looks) == len(said) == 1 and looks[0]["parent_span_id"] == said[0]["parent_span_id"] == root["span_id"]
+    assert [(e["level"], e["message"] if "message" in e else e["logentry"]["message"]) for e in events] == [("warning", "Second look disagreed: said watch, should push")]

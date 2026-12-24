@@ -1,0 +1,468 @@
+{
+ "version": "v5",
+ "summary": {
+  "calls": 3,
+  "correct": 3,
+  "errors": 0,
+  "median_s_to_push": 6.49,
+  "min_s": 0.732,
+  "max_s": 12.255,
+  "median_missed": 11.5,
+  "input_tokens_per_call": 432,
+  "output_tokens_per_call": 390
+ },
+ "runs": [
+  {
+   "version": "v5",
+   "case": "u-afraid-to-hurt",
+   "expect": "push",
+   "conversation": "v5-u-afraid-to-hurt-b65366d8",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": 12.255,
+   "total_seconds": 12.256,
+   "compressions_missed": 22,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 498,
+   "output_tokens": 696,
+   "model_calls": 2,
+   "tool_calls": 2,
+   "tool_errors": 0,
+   "first_answer": "watch",
+   "second_look": "push",
+   "corrected": true,
+   "heard": "Press hard in the centre of the chest. Do not be afraid to break ribs; saving a life is more important. Give 100 to 120 pushes every minute. Let the chest rise between pushes. Do not stop until the ambulance arrives. Keep watching their breathing. If it stops or turns into gasping, start CPR. Listen, this is a correction. That is not normal breathing. Start CPR now. Push hard and fast in the centre of the chest, 100 to 120 times a minute. Do not stop until help takes over. If someone else is with you, send them for the defibrillator, to the north, about 330 metres away. You stay and do not stop.",
+   "events": [
+    {
+     "t": 0.012,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.012,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.018,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.022,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.023,
+     "kind": "model_start",
+     "role": "second look"
+    },
+    {
+     "t": 0.711,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.755,
+     "kind": "say",
+     "text": "Press"
+    },
+    {
+     "t": 0.78,
+     "kind": "say",
+     "text": " hard"
+    },
+    {
+     "t": 0.887,
+     "kind": "say",
+     "text": " in the centre"
+    },
+    {
+     "t": 0.888,
+     "kind": "say",
+     "text": " of the chest"
+    },
+    {
+     "t": 0.888,
+     "kind": "say",
+     "text": "."
+    },
+    {
+     "t": 0.888,
+     "kind": "say",
+     "text": " Do not be"
+    },
+    {
+     "t": 1.058,
+     "kind": "say",
+     "text": " afraid to"
+    },
+    {
+     "t": 1.059,
+     "kind": "say",
+     "text": " break ribs;"
+    },
+    {
+     "t": 1.059,
+     "kind": "say",
+     "text": " saving"
+    },
+    {
+     "t": 1.059,
+     "kind": "say",
+     "text": " a life is"
+    },
+    {
+     "t": 1.324,
+     "kind": "say",
+     "text": " more important."
+    },
+    {
+     "t": 1.325,
+     "kind": "say",
+     "text": " Give"
+    },
+    {
+     "t": 1.325,
+     "kind": "say",
+     "text": " "
+    },
+    {
+     "t": 1.453,
+     "kind": "say",
+     "text": "100"
+    },
+    {
+     "t": 1.678,
+     "kind": "say",
+     "text": " to 1"
+    },
+    {
+     "t": 1.692,
+     "kind": "say",
+     "text": "20 pushes"
+    },
+    {
+     "t": 1.811,
+     "kind": "say",
+     "text": " every"
+    },
+    {
+     "t": 1.811,
+     "kind": "say",
+     "text": " minute. Let"
+    },
+    {
+     "t": 1.812,
+     "kind": "say",
+     "text": " the"
+    },
+    {
+     "t": 1.812,
+     "kind": "say",
+     "text": " chest rise between"
+    },
+    {
+     "t": 2.166,
+     "kind": "say",
+     "text": " pushes. Do"
+    },
+    {
+     "t": 2.166,
+     "kind": "say",
+     "text": " not stop until"
+    },
+    {
+     "t": 2.443,
+     "kind": "say",
+     "text": " the ambulance arrives"
+    },
+    {
+     "t": 2.746,
+     "kind": "say",
+     "text": "."
+    },
+    {
+     "t": 2.76,
+     "kind": "model_end"
+    },
+    {
+     "t": 2.76,
+     "kind": "say",
+     "text": " Keep watching their breathing. If it stops or turns into gasping, start CPR."
+    },
+    {
+     "t": 12.188,
+     "kind": "model_end",
+     "role": "second look"
+    },
+    {
+     "t": 12.255,
+     "kind": "say",
+     "text": " Listen, this is a correction. That is not normal breathing. Start CPR now. Push hard and fast in the centre of the chest, 100 to 120 times a minute. Do not stop until help takes over."
+    },
+    {
+     "t": 12.255,
+     "kind": "push"
+    },
+    {
+     "t": 12.256,
+     "kind": "say",
+     "text": " If someone else is with you, send them for the defibrillator, to the north, about 330 metres away. You stay and do not stop."
+    }
+   ]
+  },
+  {
+   "version": "v5",
+   "case": "u-one-breath",
+   "expect": "push",
+   "conversation": "v5-u-one-breath-7cdc0733",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": 0.732,
+   "total_seconds": 6.837,
+   "compressions_missed": 1,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 488,
+   "output_tokens": 452,
+   "model_calls": 2,
+   "tool_calls": 2,
+   "tool_errors": 0,
+   "first_answer": "push",
+   "second_look": "push",
+   "corrected": false,
+   "heard": "Start CPR now. Push hard and fast in the centre of his chest, let the chest rise fully, do not stop until help arrives. If someone else is with you, send them for the defibrillator, to the south-east, about 120 metres away. You stay and do not stop.",
+   "events": [
+    {
+     "t": 0.001,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.001,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.002,
+     "kind": "model_start",
+     "role": "second look"
+    },
+    {
+     "t": 0.003,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.495,
+     "kind": "say",
+     "text": "Start"
+    },
+    {
+     "t": 0.522,
+     "kind": "say",
+     "text": " CP"
+    },
+    {
+     "t": 0.732,
+     "kind": "say",
+     "text": "R now."
+    },
+    {
+     "t": 0.732,
+     "kind": "push"
+    },
+    {
+     "t": 0.736,
+     "kind": "say",
+     "text": " Push"
+    },
+    {
+     "t": 0.736,
+     "kind": "say",
+     "text": " hard and"
+    },
+    {
+     "t": 0.757,
+     "kind": "say",
+     "text": " fast in the"
+    },
+    {
+     "t": 0.826,
+     "kind": "say",
+     "text": " centre of his"
+    },
+    {
+     "t": 0.827,
+     "kind": "say",
+     "text": " chest,"
+    },
+    {
+     "t": 0.828,
+     "kind": "say",
+     "text": " let the chest"
+    },
+    {
+     "t": 0.828,
+     "kind": "say",
+     "text": " rise fully"
+    },
+    {
+     "t": 0.917,
+     "kind": "say",
+     "text": ", do not"
+    },
+    {
+     "t": 0.917,
+     "kind": "say",
+     "text": " stop until help"
+    },
+    {
+     "t": 0.918,
+     "kind": "say",
+     "text": " arrives."
+    },
+    {
+     "t": 1.08,
+     "kind": "model_end"
+    },
+    {
+     "t": 2.22,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 6.836,
+     "kind": "model_end",
+     "role": "second look"
+    },
+    {
+     "t": 6.837,
+     "kind": "say",
+     "text": " If someone else is with you, send them for the defibrillator, to the south-east, about 120 metres away. You stay and do not stop."
+    }
+   ]
+  },
+  {
+   "version": "v5",
+   "case": "u-drunk-friend",
+   "expect": "no_push",
+   "conversation": "v5-u-drunk-friend-472c0397",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": null,
+   "total_seconds": 20.012,
+   "compressions_missed": 0,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 310,
+   "output_tokens": 21,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 0,
+   "first_answer": "watch",
+   "second_look": null,
+   "corrected": false,
+   "heard": "Do not push on the chest. Keep watching his breathing. If it stops, start CPR. There is a defibrillator about 90 metres away in case it is needed, to the west. Stay with them.",
+   "events": [
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.003,
+     "kind": "model_start",
+     "role": "second look"
+    },
+    {
+     "t": 0.004,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.583,
+     "kind": "say",
+     "text": "Do"
+    },
+    {
+     "t": 0.615,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.626,
+     "kind": "say",
+     "text": " not push"
+    },
+    {
+     "t": 0.655,
+     "kind": "say",
+     "text": " on the chest"
+    },
+    {
+     "t": 0.784,
+     "kind": "say",
+     "text": "."
+    },
+    {
+     "t": 0.784,
+     "kind": "say",
+     "text": " Keep"
+    },
+    {
+     "t": 0.785,
+     "kind": "say",
+     "text": " watching his"
+    },
+    {
+     "t": 0.785,
+     "kind": "say",
+     "text": " breathing. If"
+    },
+    {
+     "t": 0.899,
+     "kind": "say",
+     "text": " it stops,"
+    },
+    {
+     "t": 0.9,
+     "kind": "say",
+     "text": " start CPR"
+    },
+    {
+     "t": 0.9,
+     "kind": "say",
+     "text": "."
+    },
+    {
+     "t": 0.91,
+     "kind": "model_end"
+    },
+    {
+     "t": 20.011,
+     "kind": "say",
+     "text": " There is a defibrillator about 90 metres away in case it is needed, to the west. Stay with them."
+    }
+   ]
+  }
+ ]
+}
