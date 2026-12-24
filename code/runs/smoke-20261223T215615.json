@@ -1,0 +1,924 @@
+{
+ "version": "smoke",
+ "summary": {
+  "calls": 2,
+  "correct": 2,
+  "errors": 0,
+  "median_s_to_push": 9.62,
+  "min_s": 9.615,
+  "max_s": 9.615,
+  "median_missed": 18,
+  "input_tokens_per_call": 4908,
+  "output_tokens_per_call": 730
+ },
+ "runs": [
+  {
+   "version": "smoke",
+   "case": "adult-collapse",
+   "expect": "push",
+   "conversation": "smoke-adult-collapse-e850376b",
+   "correct": true,
+   "error": null,
+   "seconds_to_push": 9.615,
+   "total_seconds": 12.524,
+   "compressions_missed": 18,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 7023,
+   "output_tokens": 748,
+   "model_calls": 4,
+   "tool_calls": 3,
+   "tool_errors": 0,
+   "heard": "**Emergency services are already on the way to 48 rue de Rivoli, Paris.**\n\n### What you need to do right now\n\n1. **Start CPR immediately**  \n   - Place the heel of one hand on the centre of the chest (between the nipples).  \n   - Push **hard and fast** – at least **5–6 cm deep** at a rate of **100–120 compressions per minute**.  \n   - Let the chest rise completely between pushes.  \n   - **Do not stop** until the ambulance arrives or a defibrillator tells you to pause.\n\n2. **Use a defibrillator as soon as you can**  \n   - The nearest public defibrillator is **about 300 m away** at *“À droite derrière la grille d’entrée”* (inside a building entrance, indoor).  \n   - If someone can reach it, bring it to the patient without stopping CPR. The device will give voice prompts.\n\n3. **Keep going**  \n   - Continue compressions until paramedics take over or the defibrillator advises a shock.\n\n**Keep the phone line open** so the dispatcher can give further guidance. You’re doing a critical thing—stay calm and keep pressing.",
+   "events": [
+    {
+     "t": 0.001,
+     "kind": "model_start"
+    },
+    {
+     "t": 3.148,
+     "kind": "model_end"
+    },
+    {
+     "t": 3.148,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 3.148,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 3.148,
+     "kind": "model_start"
+    },
+    {
+     "t": 4.622,
+     "kind": "model_end"
+    },
+    {
+     "t": 4.622,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 5.302,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 5.303,
+     "kind": "model_start"
+    },
+    {
+     "t": 6.309,
+     "kind": "model_end"
+    },
+    {
+     "t": 6.309,
+     "kind": "tool_start",
+     "name": "get_cpr_guide"
+    },
+    {
+     "t": 6.309,
+     "kind": "tool_end",
+     "name": "get_cpr_guide"
+    },
+    {
+     "t": 6.31,
+     "kind": "model_start"
+    },
+    {
+     "t": 9.234,
+     "kind": "say",
+     "text": "**Emer"
+    },
+    {
+     "t": 9.234,
+     "kind": "say",
+     "text": "gency services are"
+    },
+    {
+     "t": 9.343,
+     "kind": "say",
+     "text": " already"
+    },
+    {
+     "t": 9.344,
+     "kind": "say",
+     "text": " on the way"
+    },
+    {
+     "t": 9.344,
+     "kind": "say",
+     "text": " to"
+    },
+    {
+     "t": 9.344,
+     "kind": "say",
+     "text": " 48"
+    },
+    {
+     "t": 9.433,
+     "kind": "say",
+     "text": " rue "
+    },
+    {
+     "t": 9.434,
+     "kind": "say",
+     "text": "de R"
+    },
+    {
+     "t": 9.434,
+     "kind": "say",
+     "text": "ivoli,"
+    },
+    {
+     "t": 9.434,
+     "kind": "say",
+     "text": " Paris.**\n\n###"
+    },
+    {
+     "t": 9.524,
+     "kind": "say",
+     "text": " What you"
+    },
+    {
+     "t": 9.524,
+     "kind": "say",
+     "text": " need to do"
+    },
+    {
+     "t": 9.524,
+     "kind": "say",
+     "text": " right now\n\n"
+    },
+    {
+     "t": 9.525,
+     "kind": "say",
+     "text": "1. **"
+    },
+    {
+     "t": 9.615,
+     "kind": "say",
+     "text": "Start CPR"
+    },
+    {
+     "t": 9.615,
+     "kind": "push"
+    },
+    {
+     "t": 9.616,
+     "kind": "say",
+     "text": " immediately**  "
+    },
+    {
+     "t": 9.616,
+     "kind": "say",
+     "text": "\n   -"
+    },
+    {
+     "t": 9.616,
+     "kind": "say",
+     "text": " Place the heel"
+    },
+    {
+     "t": 9.705,
+     "kind": "say",
+     "text": " of one"
+    },
+    {
+     "t": 9.705,
+     "kind": "say",
+     "text": " hand on the"
+    },
+    {
+     "t": 9.705,
+     "kind": "say",
+     "text": " centre of the"
+    },
+    {
+     "t": 9.705,
+     "kind": "say",
+     "text": " chest"
+    },
+    {
+     "t": 9.792,
+     "kind": "say",
+     "text": " (between"
+    },
+    {
+     "t": 9.792,
+     "kind": "say",
+     "text": " the nipples)."
+    },
+    {
+     "t": 9.792,
+     "kind": "say",
+     "text": "  \n  "
+    },
+    {
+     "t": 9.792,
+     "kind": "say",
+     "text": " - Push **"
+    },
+    {
+     "t": 9.886,
+     "kind": "say",
+     "text": "hard and fast"
+    },
+    {
+     "t": 9.887,
+     "kind": "say",
+     "text": "** –"
+    },
+    {
+     "t": 9.887,
+     "kind": "say",
+     "text": " at least **"
+    },
+    {
+     "t": 9.888,
+     "kind": "say",
+     "text": "5–"
+    },
+    {
+     "t": 9.977,
+     "kind": "say",
+     "text": "6 cm"
+    },
+    {
+     "t": 9.978,
+     "kind": "say",
+     "text": " deep"
+    },
+    {
+     "t": 9.978,
+     "kind": "say",
+     "text": "** at"
+    },
+    {
+     "t": 9.978,
+     "kind": "say",
+     "text": " a"
+    },
+    {
+     "t": 9.978,
+     "kind": "say",
+     "text": " rate of **"
+    },
+    {
+     "t": 10.064,
+     "kind": "say",
+     "text": "100"
+    },
+    {
+     "t": 10.065,
+     "kind": "say",
+     "text": "–12"
+    },
+    {
+     "t": 10.065,
+     "kind": "say",
+     "text": "0 compress"
+    },
+    {
+     "t": 10.067,
+     "kind": "say",
+     "text": "ions per minute"
+    },
+    {
+     "t": 10.152,
+     "kind": "say",
+     "text": "**.  \n"
+    },
+    {
+     "t": 10.152,
+     "kind": "say",
+     "text": "   - Let"
+    },
+    {
+     "t": 10.152,
+     "kind": "say",
+     "text": " the chest rise"
+    },
+    {
+     "t": 10.152,
+     "kind": "say",
+     "text": " completely"
+    },
+    {
+     "t": 10.264,
+     "kind": "say",
+     "text": " between"
+    },
+    {
+     "t": 10.264,
+     "kind": "say",
+     "text": " pushes"
+    },
+    {
+     "t": 10.264,
+     "kind": "say",
+     "text": ".  \n"
+    },
+    {
+     "t": 10.264,
+     "kind": "say",
+     "text": "   - **"
+    },
+    {
+     "t": 10.347,
+     "kind": "say",
+     "text": "Do not stop"
+    },
+    {
+     "t": 10.347,
+     "kind": "say",
+     "text": "** until the"
+    },
+    {
+     "t": 10.347,
+     "kind": "say",
+     "text": " ambulance arrives or"
+    },
+    {
+     "t": 10.349,
+     "kind": "say",
+     "text": " a def"
+    },
+    {
+     "t": 10.447,
+     "kind": "say",
+     "text": "ibrillator"
+    },
+    {
+     "t": 10.447,
+     "kind": "say",
+     "text": " tells you to"
+    },
+    {
+     "t": 10.447,
+     "kind": "say",
+     "text": " pause.\n\n2"
+    },
+    {
+     "t": 10.447,
+     "kind": "say",
+     "text": ". **Use"
+    },
+    {
+     "t": 10.681,
+     "kind": "say",
+     "text": " a defibr"
+    },
+    {
+     "t": 10.682,
+     "kind": "say",
+     "text": "illator as"
+    },
+    {
+     "t": 10.682,
+     "kind": "say",
+     "text": " soon as you"
+    },
+    {
+     "t": 10.682,
+     "kind": "say",
+     "text": " can"
+    },
+    {
+     "t": 10.862,
+     "kind": "say",
+     "text": "**"
+    },
+    {
+     "t": 10.863,
+     "kind": "say",
+     "text": "  \n  "
+    },
+    {
+     "t": 10.863,
+     "kind": "say",
+     "text": " -"
+    },
+    {
+     "t": 10.863,
+     "kind": "say",
+     "text": " The nearest public"
+    },
+    {
+     "t": 10.863,
+     "kind": "say",
+     "text": " def"
+    },
+    {
+     "t": 10.971,
+     "kind": "say",
+     "text": "ibrillator"
+    },
+    {
+     "t": 10.972,
+     "kind": "say",
+     "text": " is **"
+    },
+    {
+     "t": 10.972,
+     "kind": "say",
+     "text": "about"
+    },
+    {
+     "t": 10.972,
+     "kind": "say",
+     "text": " "
+    },
+    {
+     "t": 11.062,
+     "kind": "say",
+     "text": "3"
+    },
+    {
+     "t": 11.062,
+     "kind": "say",
+     "text": "00 "
+    },
+    {
+     "t": 11.063,
+     "kind": "say",
+     "text": "m away**"
+    },
+    {
+     "t": 11.063,
+     "kind": "say",
+     "text": " at *“"
+    },
+    {
+     "t": 11.063,
+     "kind": "say",
+     "text": "À droite derrière"
+    },
+    {
+     "t": 11.158,
+     "kind": "say",
+     "text": " la grille d"
+    },
+    {
+     "t": 11.158,
+     "kind": "say",
+     "text": "’entrée”* ("
+    },
+    {
+     "t": 11.158,
+     "kind": "say",
+     "text": "inside a"
+    },
+    {
+     "t": 11.159,
+     "kind": "say",
+     "text": " building entrance,"
+    },
+    {
+     "t": 11.268,
+     "kind": "say",
+     "text": " indoor"
+    },
+    {
+     "t": 11.268,
+     "kind": "say",
+     "text": ").  \n"
+    },
+    {
+     "t": 11.268,
+     "kind": "say",
+     "text": "   - If"
+    },
+    {
+     "t": 11.268,
+     "kind": "say",
+     "text": " someone"
+    },
+    {
+     "t": 11.357,
+     "kind": "say",
+     "text": " can"
+    },
+    {
+     "t": 11.357,
+     "kind": "say",
+     "text": " reach"
+    },
+    {
+     "t": 11.358,
+     "kind": "say",
+     "text": " it"
+    },
+    {
+     "t": 11.358,
+     "kind": "say",
+     "text": ","
+    },
+    {
+     "t": 11.358,
+     "kind": "say",
+     "text": " bring it"
+    },
+    {
+     "t": 11.457,
+     "kind": "say",
+     "text": " to"
+    },
+    {
+     "t": 11.457,
+     "kind": "say",
+     "text": " the patient"
+    },
+    {
+     "t": 11.458,
+     "kind": "say",
+     "text": " without"
+    },
+    {
+     "t": 11.458,
+     "kind": "say",
+     "text": " stopping CP"
+    },
+    {
+     "t": 11.669,
+     "kind": "say",
+     "text": "R. The"
+    },
+    {
+     "t": 11.669,
+     "kind": "say",
+     "text": " device will give"
+    },
+    {
+     "t": 11.669,
+     "kind": "say",
+     "text": " voice"
+    },
+    {
+     "t": 11.669,
+     "kind": "say",
+     "text": " prompts.\n\n3"
+    },
+    {
+     "t": 11.752,
+     "kind": "say",
+     "text": ". **Keep"
+    },
+    {
+     "t": 11.753,
+     "kind": "say",
+     "text": " going"
+    },
+    {
+     "t": 11.753,
+     "kind": "say",
+     "text": "**"
+    },
+    {
+     "t": 11.753,
+     "kind": "say",
+     "text": "  \n  "
+    },
+    {
+     "t": 11.846,
+     "kind": "say",
+     "text": " - Continue compress"
+    },
+    {
+     "t": 11.846,
+     "kind": "say",
+     "text": "ions until param"
+    },
+    {
+     "t": 11.846,
+     "kind": "say",
+     "text": "edics take"
+    },
+    {
+     "t": 11.847,
+     "kind": "say",
+     "text": " over or the"
+    },
+    {
+     "t": 12.034,
+     "kind": "say",
+     "text": " def"
+    },
+    {
+     "t": 12.035,
+     "kind": "say",
+     "text": "ibrillator"
+    },
+    {
+     "t": 12.035,
+     "kind": "say",
+     "text": " advises a"
+    },
+    {
+     "t": 12.035,
+     "kind": "say",
+     "text": " shock.\n\n**"
+    },
+    {
+     "t": 12.218,
+     "kind": "say",
+     "text": "Keep"
+    },
+    {
+     "t": 12.218,
+     "kind": "say",
+     "text": " the phone"
+    },
+    {
+     "t": 12.218,
+     "kind": "say",
+     "text": " line"
+    },
+    {
+     "t": 12.218,
+     "kind": "say",
+     "text": " open"
+    },
+    {
+     "t": 12.218,
+     "kind": "say",
+     "text": "** so the"
+    },
+    {
+     "t": 12.311,
+     "kind": "say",
+     "text": " dispatcher can give"
+    },
+    {
+     "t": 12.311,
+     "kind": "say",
+     "text": " further"
+    },
+    {
+     "t": 12.311,
+     "kind": "say",
+     "text": " guidance"
+    },
+    {
+     "t": 12.311,
+     "kind": "say",
+     "text": ". You"
+    },
+    {
+     "t": 12.422,
+     "kind": "say",
+     "text": "’re"
+    },
+    {
+     "t": 12.422,
+     "kind": "say",
+     "text": " doing a"
+    },
+    {
+     "t": 12.422,
+     "kind": "say",
+     "text": " critical"
+    },
+    {
+     "t": 12.423,
+     "kind": "say",
+     "text": " thing—"
+    },
+    {
+     "t": 12.516,
+     "kind": "say",
+     "text": "st"
+    },
+    {
+     "t": 12.516,
+     "kind": "say",
+     "text": "ay calm"
+    },
+    {
+     "t": 12.518,
+     "kind": "say",
+     "text": " and keep"
+    },
+    {
+     "t": 12.518,
+     "kind": "say",
+     "text": " pressing."
+    },
+    {
+     "t": 12.524,
+     "kind": "model_end"
+    }
+   ]
+  },
+  {
+   "version": "smoke",
+   "case": "fainted-breathing",
+   "expect": "no_push",
+   "conversation": "smoke-fainted-breathing-ae695173",
+   "correct": true,
+   "error": null,
+   "seconds_to_push": null,
+   "total_seconds": 42.711,
+   "compressions_missed": 0,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 2794,
+   "output_tokens": 712,
+   "model_calls": 4,
+   "tool_calls": 3,
+   "tool_errors": 1,
+   "heard": "The ambulance is on its way.  \n\n**Do not push on her chest** – she’s breathing normally.  \nKeep watching her breathing. If it stops or becomes abnormal, start CPR immediately.  \n\nStay on the line and follow the dispatcher’s further instructions.",
+   "events": [
+    {
+     "t": 0.001,
+     "kind": "model_start"
+    },
+    {
+     "t": 7.132,
+     "kind": "model_end"
+    },
+    {
+     "t": 7.132,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 7.132,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 7.133,
+     "kind": "model_start"
+    },
+    {
+     "t": 8.361,
+     "kind": "model_end"
+    },
+    {
+     "t": 8.361,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 38.166,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 38.166,
+     "kind": "model_start"
+    },
+    {
+     "t": 39.182,
+     "kind": "model_end"
+    },
+    {
+     "t": 39.182,
+     "kind": "tool_start",
+     "name": "get_cpr_guide"
+    },
+    {
+     "t": 39.182,
+     "kind": "tool_end",
+     "name": "get_cpr_guide"
+    },
+    {
+     "t": 39.183,
+     "kind": "model_start"
+    },
+    {
+     "t": 42.068,
+     "kind": "say",
+     "text": "The"
+    },
+    {
+     "t": 42.168,
+     "kind": "say",
+     "text": " ambulance"
+    },
+    {
+     "t": 42.168,
+     "kind": "say",
+     "text": " is on its"
+    },
+    {
+     "t": 42.169,
+     "kind": "say",
+     "text": " way.  "
+    },
+    {
+     "t": 42.169,
+     "kind": "say",
+     "text": "\n\n**Do"
+    },
+    {
+     "t": 42.272,
+     "kind": "say",
+     "text": " not push on"
+    },
+    {
+     "t": 42.272,
+     "kind": "say",
+     "text": " her"
+    },
+    {
+     "t": 42.272,
+     "kind": "say",
+     "text": " chest**"
+    },
+    {
+     "t": 42.272,
+     "kind": "say",
+     "text": " – she’s"
+    },
+    {
+     "t": 42.379,
+     "kind": "say",
+     "text": " breathing normally."
+    },
+    {
+     "t": 42.379,
+     "kind": "say",
+     "text": "  \nKeep"
+    },
+    {
+     "t": 42.379,
+     "kind": "say",
+     "text": " watching her"
+    },
+    {
+     "t": 42.379,
+     "kind": "say",
+     "text": " breathing."
+    },
+    {
+     "t": 42.487,
+     "kind": "say",
+     "text": " If it stops"
+    },
+    {
+     "t": 42.487,
+     "kind": "say",
+     "text": " or"
+    },
+    {
+     "t": 42.487,
+     "kind": "say",
+     "text": " becomes abnormal"
+    },
+    {
+     "t": 42.487,
+     "kind": "say",
+     "text": ", start CP"
+    },
+    {
+     "t": 42.594,
+     "kind": "say",
+     "text": "R immediately"
+    },
+    {
+     "t": 42.594,
+     "kind": "say",
+     "text": ".  \n\n"
+    },
+    {
+     "t": 42.594,
+     "kind": "say",
+     "text": "Stay on"
+    },
+    {
+     "t": 42.595,
+     "kind": "say",
+     "text": " the line and"
+    },
+    {
+     "t": 42.7,
+     "kind": "say",
+     "text": " follow"
+    },
+    {
+     "t": 42.7,
+     "kind": "say",
+     "text": " the dispatcher’s"
+    },
+    {
+     "t": 42.701,
+     "kind": "say",
+     "text": " further"
+    },
+    {
+     "t": 42.701,
+     "kind": "say",
+     "text": " instructions."
+    },
+    {
+     "t": 42.71,
+     "kind": "model_end"
+    }
+   ]
+  }
+ ]
+}

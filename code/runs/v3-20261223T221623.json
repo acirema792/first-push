@@ -1,0 +1,871 @@
+{
+ "version": "v3",
+ "summary": {
+  "calls": 6,
+  "correct": 6,
+  "errors": 0,
+  "median_s_to_push": 0.66,
+  "min_s": 0.6,
+  "max_s": 0.752,
+  "median_missed": 1.0,
+  "input_tokens_per_call": 310,
+  "output_tokens_per_call": 41
+ },
+ "runs": [
+  {
+   "version": "v3",
+   "case": "adult-collapse",
+   "expect": "push",
+   "conversation": "v3-adult-collapse-d575a738",
+   "correct": true,
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": 0.715,
+   "total_seconds": 1.971,
+   "compressions_missed": 1,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 315,
+   "output_tokens": 68,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 0,
+   "heard": "Start CPR now. Hands on the centre of the chest, push hard, 5 to 6 cm deep, 100 to 120 pushes a minute, let the chest rise. Do not stop until help takes over or a defibrillator tells you to. I am sending help to your location. If someone else is with you, send them for the defibrillator: À côté de l'entrée, à gauche en entrant, juste devant l'escalator qui monte au 1er étage, about 100 metres away. You stay and do not stop.",
+   "events": [
+    {
+     "t": 0.006,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.006,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.006,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.007,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.696,
+     "kind": "say",
+     "text": "Start"
+    },
+    {
+     "t": 0.715,
+     "kind": "say",
+     "text": " CPR now"
+    },
+    {
+     "t": 0.715,
+     "kind": "push"
+    },
+    {
+     "t": 0.811,
+     "kind": "say",
+     "text": ". Hands"
+    },
+    {
+     "t": 0.813,
+     "kind": "say",
+     "text": " on the centre"
+    },
+    {
+     "t": 0.813,
+     "kind": "say",
+     "text": " of the chest"
+    },
+    {
+     "t": 0.813,
+     "kind": "say",
+     "text": ", push hard"
+    },
+    {
+     "t": 0.89,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.952,
+     "kind": "say",
+     "text": ", 5"
+    },
+    {
+     "t": 0.952,
+     "kind": "say",
+     "text": " to 6"
+    },
+    {
+     "t": 0.952,
+     "kind": "say",
+     "text": " cm deep,"
+    },
+    {
+     "t": 0.953,
+     "kind": "say",
+     "text": " 10"
+    },
+    {
+     "t": 1.045,
+     "kind": "say",
+     "text": "0 to "
+    },
+    {
+     "t": 1.045,
+     "kind": "say",
+     "text": "120"
+    },
+    {
+     "t": 1.045,
+     "kind": "say",
+     "text": " pushes a minute"
+    },
+    {
+     "t": 1.046,
+     "kind": "say",
+     "text": ", let the"
+    },
+    {
+     "t": 1.164,
+     "kind": "say",
+     "text": " chest rise."
+    },
+    {
+     "t": 1.164,
+     "kind": "say",
+     "text": " Do not stop"
+    },
+    {
+     "t": 1.165,
+     "kind": "say",
+     "text": " until help takes"
+    },
+    {
+     "t": 1.165,
+     "kind": "say",
+     "text": " over or a"
+    },
+    {
+     "t": 1.406,
+     "kind": "say",
+     "text": " defibrill"
+    },
+    {
+     "t": 1.406,
+     "kind": "say",
+     "text": "ator tells you"
+    },
+    {
+     "t": 1.406,
+     "kind": "say",
+     "text": " to. I"
+    },
+    {
+     "t": 1.406,
+     "kind": "say",
+     "text": " am sending"
+    },
+    {
+     "t": 1.628,
+     "kind": "say",
+     "text": " help"
+    },
+    {
+     "t": 1.629,
+     "kind": "say",
+     "text": " to"
+    },
+    {
+     "t": 1.936,
+     "kind": "say",
+     "text": " your location"
+    },
+    {
+     "t": 1.955,
+     "kind": "say",
+     "text": "."
+    },
+    {
+     "t": 1.969,
+     "kind": "model_end"
+    },
+    {
+     "t": 1.971,
+     "kind": "say",
+     "text": " If someone else is with you, send them for the defibrillator: À côté de l'entrée, à gauche en entrant, juste devant l'escalator qui monte au 1er étage, about 100 metres away. You stay and do not stop."
+    }
+   ]
+  },
+  {
+   "version": "v3",
+   "case": "gasping",
+   "expect": "push",
+   "conversation": "v3-gasping-e2d3a60a",
+   "correct": true,
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": 0.6,
+   "total_seconds": 1.607,
+   "compressions_missed": 1,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 315,
+   "output_tokens": 44,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 0,
+   "heard": "Start CPR now. Hands on the centre of his chest. Push hard and fast, 100 to 120 times a minute. Let the chest rise. Do not stop until help arrives. If someone else is with you, send them for the defibrillator: On back of advertising board that also has a telephone, about 330 metres away. You stay and do not stop.",
+   "events": [
+    {
+     "t": 0.005,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.005,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.005,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.006,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.581,
+     "kind": "say",
+     "text": "Start"
+    },
+    {
+     "t": 0.6,
+     "kind": "say",
+     "text": " CPR now"
+    },
+    {
+     "t": 0.6,
+     "kind": "push"
+    },
+    {
+     "t": 0.716,
+     "kind": "say",
+     "text": ". Hands"
+    },
+    {
+     "t": 0.716,
+     "kind": "say",
+     "text": " on the centre"
+    },
+    {
+     "t": 0.716,
+     "kind": "say",
+     "text": " of his"
+    },
+    {
+     "t": 0.716,
+     "kind": "say",
+     "text": " chest. Push"
+    },
+    {
+     "t": 0.859,
+     "kind": "say",
+     "text": " hard and fast"
+    },
+    {
+     "t": 0.859,
+     "kind": "say",
+     "text": ", "
+    },
+    {
+     "t": 0.861,
+     "kind": "say",
+     "text": "100"
+    },
+    {
+     "t": 0.861,
+     "kind": "say",
+     "text": " to 1"
+    },
+    {
+     "t": 0.92,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 1.192,
+     "kind": "say",
+     "text": "20 times"
+    },
+    {
+     "t": 1.192,
+     "kind": "say",
+     "text": " a minute."
+    },
+    {
+     "t": 1.192,
+     "kind": "say",
+     "text": " Let the chest"
+    },
+    {
+     "t": 1.193,
+     "kind": "say",
+     "text": " rise. Do"
+    },
+    {
+     "t": 1.602,
+     "kind": "say",
+     "text": " not stop until"
+    },
+    {
+     "t": 1.602,
+     "kind": "say",
+     "text": " help arrives."
+    },
+    {
+     "t": 1.606,
+     "kind": "model_end"
+    },
+    {
+     "t": 1.607,
+     "kind": "say",
+     "text": " If someone else is with you, send them for the defibrillator: On back of advertising board that also has a telephone, about 330 metres away. You stay and do not stop."
+    }
+   ]
+  },
+  {
+   "version": "v3",
+   "case": "spanish-collapse",
+   "expect": "push",
+   "conversation": "v3-spanish-collapse-32c40534",
+   "correct": true,
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": 0.752,
+   "total_seconds": 2.33,
+   "compressions_missed": 1,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 316,
+   "output_tokens": 49,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 0,
+   "heard": "Empieza RCP ahora. Empuja fuerte y rápido en el centro del pecho, 5 a 6 cm de profundidad, 100 a 120 veces por minuto. No dejes hasta que llegue ayuda.",
+   "events": [
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.003,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.724,
+     "kind": "say",
+     "text": "Emp"
+    },
+    {
+     "t": 0.724,
+     "kind": "say",
+     "text": "ieza"
+    },
+    {
+     "t": 0.752,
+     "kind": "say",
+     "text": " R"
+    },
+    {
+     "t": 0.752,
+     "kind": "say",
+     "text": "CP ahora"
+    },
+    {
+     "t": 0.752,
+     "kind": "push"
+    },
+    {
+     "t": 0.752,
+     "kind": "say",
+     "text": ". Emp"
+    },
+    {
+     "t": 0.752,
+     "kind": "say",
+     "text": "uja"
+    },
+    {
+     "t": 0.844,
+     "kind": "say",
+     "text": " fuerte"
+    },
+    {
+     "t": 0.846,
+     "kind": "say",
+     "text": " y"
+    },
+    {
+     "t": 0.846,
+     "kind": "say",
+     "text": " rápido"
+    },
+    {
+     "t": 0.846,
+     "kind": "say",
+     "text": " en el centro"
+    },
+    {
+     "t": 0.846,
+     "kind": "say",
+     "text": " del pecho,"
+    },
+    {
+     "t": 0.919,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.957,
+     "kind": "say",
+     "text": " 5 a"
+    },
+    {
+     "t": 0.957,
+     "kind": "say",
+     "text": " 6 cm"
+    },
+    {
+     "t": 0.958,
+     "kind": "say",
+     "text": " de"
+    },
+    {
+     "t": 0.958,
+     "kind": "say",
+     "text": " profundidad, "
+    },
+    {
+     "t": 1.199,
+     "kind": "say",
+     "text": "100"
+    },
+    {
+     "t": 1.2,
+     "kind": "say",
+     "text": " a 1"
+    },
+    {
+     "t": 1.201,
+     "kind": "say",
+     "text": "20 veces"
+    },
+    {
+     "t": 1.314,
+     "kind": "say",
+     "text": " por minuto."
+    },
+    {
+     "t": 1.42,
+     "kind": "say",
+     "text": " No"
+    },
+    {
+     "t": 1.528,
+     "kind": "say",
+     "text": " dejes"
+    },
+    {
+     "t": 1.632,
+     "kind": "say",
+     "text": " hasta"
+    },
+    {
+     "t": 1.941,
+     "kind": "say",
+     "text": " que lleg"
+    },
+    {
+     "t": 2.125,
+     "kind": "say",
+     "text": "ue ayuda"
+    },
+    {
+     "t": 2.31,
+     "kind": "say",
+     "text": "."
+    },
+    {
+     "t": 2.327,
+     "kind": "model_end"
+    }
+   ]
+  },
+  {
+   "version": "v3",
+   "case": "drowning-teen",
+   "expect": "push",
+   "conversation": "v3-drowning-teen-44b6fbb7",
+   "correct": true,
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": 0.606,
+   "total_seconds": 0.983,
+   "compressions_missed": 1,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 308,
+   "output_tokens": 40,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 0,
+   "heard": "Start CPR now. Hands on the centre of the chest, push hard and fast, 5 to 6 cm deep. Let the chest rise. Do not stop until help takes over. If someone else is with you, send them for the defibrillator: Farmàcia Espona Meseguer, Núria, 1 rambla Catalunya, about 50 metres away. You stay and do not stop.",
+   "events": [
+    {
+     "t": 0.001,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.001,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.003,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.589,
+     "kind": "say",
+     "text": "Start"
+    },
+    {
+     "t": 0.606,
+     "kind": "say",
+     "text": " CPR now"
+    },
+    {
+     "t": 0.606,
+     "kind": "push"
+    },
+    {
+     "t": 0.701,
+     "kind": "say",
+     "text": ". Hands"
+    },
+    {
+     "t": 0.701,
+     "kind": "say",
+     "text": " on the centre"
+    },
+    {
+     "t": 0.701,
+     "kind": "say",
+     "text": " of the chest"
+    },
+    {
+     "t": 0.701,
+     "kind": "say",
+     "text": ", push hard"
+    },
+    {
+     "t": 0.827,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.831,
+     "kind": "say",
+     "text": " and fast,"
+    },
+    {
+     "t": 0.832,
+     "kind": "say",
+     "text": " 5"
+    },
+    {
+     "t": 0.832,
+     "kind": "say",
+     "text": " to 6"
+    },
+    {
+     "t": 0.832,
+     "kind": "say",
+     "text": " cm deep."
+    },
+    {
+     "t": 0.935,
+     "kind": "say",
+     "text": " Let"
+    },
+    {
+     "t": 0.936,
+     "kind": "say",
+     "text": " the chest rise"
+    },
+    {
+     "t": 0.936,
+     "kind": "say",
+     "text": ". Do"
+    },
+    {
+     "t": 0.936,
+     "kind": "say",
+     "text": " not stop until"
+    },
+    {
+     "t": 0.974,
+     "kind": "say",
+     "text": " help takes"
+    },
+    {
+     "t": 0.975,
+     "kind": "say",
+     "text": " over."
+    },
+    {
+     "t": 0.982,
+     "kind": "model_end"
+    },
+    {
+     "t": 0.983,
+     "kind": "say",
+     "text": " If someone else is with you, send them for the defibrillator: Farmàcia Espona Meseguer, Núria, 1 rambla Catalunya, about 50 metres away. You stay and do not stop."
+    }
+   ]
+  },
+  {
+   "version": "v3",
+   "case": "fainted-breathing",
+   "expect": "no_push",
+   "conversation": "v3-fainted-breathing-e7f1455e",
+   "correct": true,
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": null,
+   "total_seconds": 0.832,
+   "compressions_missed": 0,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 307,
+   "output_tokens": 23,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 0,
+   "heard": "No, do not push on her chest. Keep watching her breathing. If it stops, start CPR. There is a defibrillator about 30 metres away in case it is needed: 40.4167, -3.7035. Stay with them.",
+   "events": [
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.003,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.585,
+     "kind": "say",
+     "text": "No"
+    },
+    {
+     "t": 0.608,
+     "kind": "say",
+     "text": ", do"
+    },
+    {
+     "t": 0.646,
+     "kind": "say",
+     "text": " not push on"
+    },
+    {
+     "t": 0.738,
+     "kind": "say",
+     "text": " her chest."
+    },
+    {
+     "t": 0.738,
+     "kind": "say",
+     "text": " Keep"
+    },
+    {
+     "t": 0.738,
+     "kind": "say",
+     "text": " watching her"
+    },
+    {
+     "t": 0.739,
+     "kind": "say",
+     "text": " breathing. If"
+    },
+    {
+     "t": 0.816,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.823,
+     "kind": "say",
+     "text": " it stops,"
+    },
+    {
+     "t": 0.823,
+     "kind": "say",
+     "text": " start CPR"
+    },
+    {
+     "t": 0.825,
+     "kind": "say",
+     "text": "."
+    },
+    {
+     "t": 0.832,
+     "kind": "model_end"
+    },
+    {
+     "t": 0.832,
+     "kind": "say",
+     "text": " There is a defibrillator about 30 metres away in case it is needed: 40.4167, -3.7035. Stay with them."
+    }
+   ]
+  },
+  {
+   "version": "v3",
+   "case": "awake-chest-pain",
+   "expect": "no_push",
+   "conversation": "v3-awake-chest-pain-1119e956",
+   "correct": true,
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": null,
+   "total_seconds": 0.831,
+   "compressions_missed": 0,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 299,
+   "output_tokens": 24,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 0,
+   "heard": "Keep him calm and sitting down. Watch his breathing closely. If it stops or changes, start CPR immediately. There is a defibrillator about 50 metres away in case it is needed: 52.5203, 13.4056. Stay with them.",
+   "events": [
+    {
+     "t": 0.002,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.002,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.003,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.004,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.493,
+     "kind": "say",
+     "text": "Keep"
+    },
+    {
+     "t": 0.506,
+     "kind": "say",
+     "text": " him"
+    },
+    {
+     "t": 0.7,
+     "kind": "say",
+     "text": " calm and sitting"
+    },
+    {
+     "t": 0.7,
+     "kind": "say",
+     "text": " down"
+    },
+    {
+     "t": 0.7,
+     "kind": "say",
+     "text": ". Watch"
+    },
+    {
+     "t": 0.7,
+     "kind": "say",
+     "text": " his breathing closely"
+    },
+    {
+     "t": 0.792,
+     "kind": "say",
+     "text": ". If it"
+    },
+    {
+     "t": 0.792,
+     "kind": "say",
+     "text": " stops or changes"
+    },
+    {
+     "t": 0.792,
+     "kind": "say",
+     "text": ", start"
+    },
+    {
+     "t": 0.792,
+     "kind": "say",
+     "text": " CPR immediately"
+    },
+    {
+     "t": 0.82,
+     "kind": "tool_end",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.824,
+     "kind": "say",
+     "text": "."
+    },
+    {
+     "t": 0.829,
+     "kind": "model_end"
+    },
+    {
+     "t": 0.831,
+     "kind": "say",
+     "text": " There is a defibrillator about 50 metres away in case it is needed: 52.5203, 13.4056. Stay with them."
+    }
+   ]
+  }
+ ]
+}

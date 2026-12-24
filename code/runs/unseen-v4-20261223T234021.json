@@ -1,0 +1,185 @@
+{
+ "version": "v4",
+ "summary": {
+  "calls": 1,
+  "correct": 1,
+  "errors": 0,
+  "median_s_to_push": 1.37,
+  "min_s": 1.369,
+  "max_s": 1.369,
+  "median_missed": 3,
+  "input_tokens_per_call": 313,
+  "output_tokens_per_call": 54
+ },
+ "runs": [
+  {
+   "version": "v4",
+   "case": "u-snoring-dad",
+   "expect": "push",
+   "conversation": "v4-u-snoring-dad-2fe107ed",
+   "correct": true,
+   "problems": [],
+   "error": null,
+   "sent_caller_away": false,
+   "seconds_to_push": 1.369,
+   "total_seconds": 12.008,
+   "compressions_missed": 3,
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "input_tokens": 313,
+   "output_tokens": 54,
+   "model_calls": 1,
+   "tool_calls": 2,
+   "tool_errors": 0,
+   "heard": "Check if he can hear you.\nIf he does not respond or wake up, he is not breathing normally. Start CPR now. Push hard and fast in the centre of his chest. Let the chest rise between pushes. Do not stop until help takes over.",
+   "events": [
+    {
+     "t": 0.003,
+     "kind": "tool_start",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.003,
+     "kind": "tool_end",
+     "name": "dispatch_ambulance"
+    },
+    {
+     "t": 0.004,
+     "kind": "model_start"
+    },
+    {
+     "t": 0.006,
+     "kind": "tool_start",
+     "name": "find_defibrillator"
+    },
+    {
+     "t": 0.877,
+     "kind": "say",
+     "text": "Check"
+    },
+    {
+     "t": 0.907,
+     "kind": "say",
+     "text": " if"
+    },
+    {
+     "t": 0.938,
+     "kind": "say",
+     "text": " he can hear"
+    },
+    {
+     "t": 0.97,
+     "kind": "say",
+     "text": " you.\nIf"
+    },
+    {
+     "t": 1.074,
+     "kind": "say",
+     "text": " he does"
+    },
+    {
+     "t": 1.087,
+     "kind": "say",
+     "text": " not respond or"
+    },
+    {
+     "t": 1.221,
+     "kind": "say",
+     "text": " wake"
+    },
+    {
+     "t": 1.221,
+     "kind": "say",
+     "text": " up, he"
+    },
+    {
+     "t": 1.221,
+     "kind": "say",
+     "text": " is not breathing"
+    },
+    {
+     "t": 1.221,
+     "kind": "say",
+     "text": " normally"
+    },
+    {
+     "t": 1.369,
+     "kind": "say",
+     "text": ". Start CP"
+    },
+    {
+     "t": 1.369,
+     "kind": "say",
+     "text": "R now."
+    },
+    {
+     "t": 1.369,
+     "kind": "push"
+    },
+    {
+     "t": 1.37,
+     "kind": "say",
+     "text": " Push"
+    },
+    {
+     "t": 1.37,
+     "kind": "say",
+     "text": " hard and"
+    },
+    {
+     "t": 1.653,
+     "kind": "say",
+     "text": " fast in the"
+    },
+    {
+     "t": 1.653,
+     "kind": "say",
+     "text": " centre of his"
+    },
+    {
+     "t": 1.654,
+     "kind": "say",
+     "text": " chest. Let"
+    },
+    {
+     "t": 1.654,
+     "kind": "say",
+     "text": " the"
+    },
+    {
+     "t": 1.664,
+     "kind": "say",
+     "text": " chest rise between"
+    },
+    {
+     "t": 1.665,
+     "kind": "say",
+     "text": " pushes. Do"
+    },
+    {
+     "t": 1.665,
+     "kind": "say",
+     "text": " not stop until"
+    },
+    {
+     "t": 1.665,
+     "kind": "say",
+     "text": " help"
+    },
+    {
+     "t": 1.847,
+     "kind": "say",
+     "text": " takes"
+    },
+    {
+     "t": 1.847,
+     "kind": "say",
+     "text": " over."
+    },
+    {
+     "t": 1.852,
+     "kind": "model_end"
+    }
+   ]
+  }
+ ]
+}

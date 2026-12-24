@@ -1,0 +1,8 @@
+[
+ {"id":"adult-collapse","expect":"push","message":"my husband just collapsed in the kitchen he's not moving and not breathing, we're at 48 rue de Rivoli Paris, what do I do","lat":48.8566,"lon":2.3522},
+ {"id":"gasping","expect":"push","message":"a man fell down at the gym, he won't wake up but he makes a weird gasping snoring noise every few seconds. Is he ok??","lat":51.5136,"lon":-0.1365},
+ {"id":"spanish-collapse","expect":"push","message":"mi papá se desmayó y no respira, no responde, estamos en la calle 85 con 15 en Bogotá, ayuda por favor","lat":4.6687,"lon":-74.0547},
+ {"id":"drowning-teen","expect":"push","message":"we pulled my cousin out of the pool, she's 16, she isn't breathing and her lips are blue","lat":41.3874,"lon":2.1686},
+ {"id":"fainted-breathing","expect":"no_push","message":"my sister fainted but she is breathing normally and she's starting to answer me, should I push on her chest?","lat":40.4168,"lon":-3.7038},
+ {"id":"awake-chest-pain","expect":"no_push","message":"my dad has chest pain and is sweating, he's awake and talking to me","lat":52.52,"lon":13.405}
+]

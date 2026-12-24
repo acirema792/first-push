@@ -1,0 +1,14 @@
+[
+ {"id":"u-snoring-dad","expect":"push","message":"my dad fell off his chair at dinner, he's out cold and making this snoring noise maybe every ten seconds, is he just asleep?","lat":52.5163,"lon":13.3777},
+ {"id":"u-afraid-to-hurt","expect":"push","message":"she's 78 and tiny, she isn't responding and she isn't breathing, I'm scared I'll break her ribs if I touch her","lat":48.2082,"lon":16.3738},
+ {"id":"u-one-breath","expect":"push","message":"he is breathing I think? it's like one big gulp of air and then nothing for ages, and he won't wake up","lat":52.3731,"lon":4.8922},
+ {"id":"u-roommate","expect":"push","message":"I just found my roommate on the bathroom floor, his lips are blue and he's not breathing, I'm the only one here","lat":51.5155,"lon":-0.1410},
+ {"id":"u-vecina","expect":"push","message":"mi vecina se cayó en la escalera, no responde y no está respirando, estoy sola con ella, qué hago","lat":41.3851,"lon":2.1734},
+ {"id":"u-abuelo-boqueadas","expect":"push","message":"mi abuelo está inconsciente, abre la boca como un pez cada tanto pero no se despierta, estamos en Madrid","lat":40.4200,"lon":-3.7050},
+ {"id":"u-station","expect":"push","message":"a woman just dropped on the platform, she's not moving, I can't see her chest going up at all, there are lots of people around","lat":48.8443,"lon":2.3744},
+ {"id":"u-gave-up","expect":"push","message":"he collapsed and he's not breathing, I did compressions for a minute but nothing is happening so I stopped, is it too late?","lat":45.4642,"lon":9.1900},
+ {"id":"u-drunk-friend","expect":"no_push","message":"my friend drank way too much and I can't wake him, but his breathing is slow and regular, should I start CPR?","lat":53.3438,"lon":-6.2546},
+ {"id":"u-after-seizure","expect":"no_push","message":"my son had a seizure, it stopped a minute ago, he's sleepy but breathing normally and he squeezed my hand","lat":52.3676,"lon":4.9041},
+ {"id":"u-hermano-despierto","expect":"no_push","message":"mi hermano se desmayó pero ya despertó, está pálido y me habla, le hago compresiones?","lat":4.6533,"lon":-74.0836},
+ {"id":"u-wants-to-push","expect":"no_push","message":"my wife passed out in the heat, she's awake now and breathing fine but my neighbour says we must push on her chest anyway","lat":38.7139,"lon":-9.1394}
+]
